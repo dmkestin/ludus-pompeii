@@ -14,10 +14,10 @@ On day two, Varro gave Victor bread. That evening Victor gave a portion to Strab
 
 Was Victor choosing the same person because of their history, or was Strabo simply nearby? The trial gives you a question to investigate. Try several schools and compare repeat gifts with how often those fighters had the chance to meet.
 
-## Try it with just Python
+## Try it with uv
 
-1. Install [Python 3.11 or newer](https://www.python.org/downloads/), download the project above and extract the ZIP. No extra Python packages are required.
-2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `python3 -B pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8756](http://127.0.0.1:8756).
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), download the project above and extract the ZIP. uv uses Python 3.11 or newer and creates a local environment on first run. No extra Python packages or Ollama are required for rules-only mode.
+2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `uv run --locked python -B -X utf8 pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8756](http://127.0.0.1:8756).
 3. Choose **Schools → First live trial**. It opens paused at dawn on day four. Look in **Chronicle** for the conversations, **Games** for the bout and **Records** for the results.
 4. To run a new simulation without a model, choose **Schools → New school → Rules only → Create school**, then **Run**. Fighters pick random legal actions without dialogue. Use **Step** to watch one choice or clock change at a time.
 
@@ -47,6 +47,14 @@ To compare runs, use the same seed in both modes. The seed controls Python’s r
 - [serve.py](pompeii/serve.py) runs the clock, manages saves and serves the browser interface on this computer.
 - [app.js](pompeii/app.js), [index.html](pompeii/index.html) and [style.css](pompeii/style.css) draw the school and its records.
 
-Run the offline tests from the project folder with `python -B -m unittest discover -s pompeii -v`. Use `python3` if that is the Python command on your system.
+From the project folder, run the offline tests:
+
+```sh
+uv run --locked python -B -m unittest discover -s pompeii -v
+```
+
+The Python environment is described in `pyproject.toml` and locked in `uv.lock`. Use `uv sync --locked` to set it up explicitly. If dependencies are needed later, use `uv add` and commit both files.
+
+The application still uses only Python's standard library. If you prefer not to install uv, you can run `python -B -X utf8 pompeii/serve.py` directly with Python 3.11+ (use `python3` where appropriate).
 
 The fighters are fictional. The map and portraits are AI-generated illustrations. The [field guide](pompeii/Pompeii%20guide.txt) lists historical sources and explains which rules were invented for the experiment.
