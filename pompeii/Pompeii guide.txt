@@ -1,9 +1,9 @@
-LUDUS    |    POMPEII, AD 70
+LUDUS v2 DEVELOPMENT    |    POMPEII, AD 70
 
 FIRST VISIT
 
 Double-click Start Pompeii.cmd in the extracted project folder. A browser tab
-opens on this PC at http://127.0.0.1:8756. Leave the console window open.
+opens on this PC at http://127.0.0.1:8758. Leave the console window open.
 To try it without Ollama, choose Schools > New school > Rules only and
 click Create school. For a recorded Gemma run, see First live trial below.
 
@@ -19,6 +19,9 @@ The trial is a real Gemma run. Resuming it adds events. You can always start
 a separate school. New school keeps existing runs and uses a new seed.
 
 SAVING
+
+Keep this version in a separate folder from the original. Each version
+uses its own saves and the original continues to run on port 8756.
 
 The school saves each complete turn in the pompeii\saves folder. Day files
 are written at dawn. Save & close stops the local server. Reopening resumes

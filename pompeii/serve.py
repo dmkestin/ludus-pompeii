@@ -13,7 +13,7 @@ import webbrowser
 import school as g
 
 HOME=Path(__file__).resolve().parent
-PORT=8756
+PORT=8758
 URL=f"http://127.0.0.1:{PORT}"
 ASSETS={"index.html":"text/html; charset=utf-8","style.css":"text/css","app.js":"text/javascript",
         "school.png":"image/png","portraits.png":"image/png"}
@@ -238,7 +238,7 @@ class View(BaseHTTPRequestHandler):
 
 if __name__=="__main__":
     if "--test" in sys.argv:
-        PORT=8757
+        PORT=8759
         URL=f"http://127.0.0.1:{PORT}"
     try:
         server=ThreadingHTTPServer(("127.0.0.1",PORT),View)
@@ -254,7 +254,7 @@ if __name__=="__main__":
         raise SystemExit(0)
     clock=Clock(HOME/("test-data" if "--test" in sys.argv else "saves"))
     threading.Thread(target=clock.loop,daemon=True).start()
-    print("Ludus | Pompeii, AD 70\nOpen",URL,"\nKeep this window open while watching. Close it to stop.\nEach completed choice is saved.",flush=True)
+    print("Ludus v2 Development | Pompeii, AD 70\nOpen",URL,"\nKeep this window open while watching. Close it to stop.\nEach completed choice is saved.",flush=True)
     if "--quiet" not in sys.argv: webbrowser.open(URL)
     try: server.serve_forever()
     except KeyboardInterrupt: pass

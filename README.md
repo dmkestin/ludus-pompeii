@@ -1,8 +1,10 @@
-# Ludus · Pompeii, AD 70
+# Ludus v2 development · Pompeii, AD 70
+
+This branch starts with the original simulation rules. Use a separate folder for each version so each keeps its own saved schools. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) runs on port 8756. This version runs on port 8758. Both can use the same local Ollama installation.
 
 Twelve gladiators live together, train together and sometimes face each other in the arena. You watch. Each fighter chooses what to do with the food, energy and information he has. Nobody starts with a friend or a rival.
 
-**[Read the first three days](docs/first-three-days.md)** · [Download the project](https://github.com/dmkestin/ludus-pompeii/archive/refs/heads/main.zip) · [Field guide](pompeii/Pompeii%20guide.txt)
+**[Read the first three days](docs/first-three-days.md)** · [Download the project](https://github.com/dmkestin/ludus-pompeii/archive/refs/heads/development-v2.zip) · [Field guide](pompeii/Pompeii%20guide.txt)
 
 ![The school at eight in the morning. Felix is deciding what to do while the roster and next bout are visible beside the courtyard.](docs/preview.png)
 
@@ -17,7 +19,7 @@ Was Victor choosing the same person because of their history, or was Strabo simp
 ## Try it with just Python
 
 1. Install [Python 3.11 or newer](https://www.python.org/downloads/), download the project above and extract the ZIP. No extra Python packages are required.
-2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `python3 -B pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8756](http://127.0.0.1:8756).
+2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `python3 -B pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8758](http://127.0.0.1:8758).
 3. Choose **Schools → First live trial**. It opens paused at dawn on day four. Look in **Chronicle** for the conversations, **Games** for the bout and **Records** for the results.
 4. To run a new simulation without a model, choose **Schools → New school → Rules only → Create school**, then **Run**. Fighters pick random legal actions without dialogue. Use **Step** to watch one choice or clock change at a time.
 
