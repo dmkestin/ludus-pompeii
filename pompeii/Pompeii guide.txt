@@ -4,8 +4,8 @@ FIRST VISIT
 
 Install uv (https://docs.astral.sh/uv/getting-started/installation/).
 On Windows, double-click Start Pompeii.cmd in the extracted project folder.
-On macOS or Linux, run the following command from the project folder:
-uv run --locked python -B -X utf8 pompeii/serve.py
+On macOS or Linux, run ./start-pompeii.sh from the project folder. If the ZIP
+did not preserve execute permissions, use sh start-pompeii.sh instead.
 A browser tab
 opens on this PC at http://127.0.0.1:8756. Leave the console window open.
 To try it without Ollama, choose Schools > New school > Rules only and

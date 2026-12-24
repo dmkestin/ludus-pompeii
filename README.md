@@ -17,7 +17,7 @@ Was Victor choosing the same person because of their history, or was Strabo simp
 ## Try it with uv
 
 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), download the project above and extract the ZIP. uv uses Python 3.11 or newer and creates a local environment on first run. No extra Python packages or Ollama are required for rules-only mode.
-2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `uv run --locked python -B -X utf8 pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8756](http://127.0.0.1:8756).
+2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, open a terminal in the extracted folder and run `./start-pompeii.sh` (or `sh start-pompeii.sh` if the ZIP did not preserve execute permissions). Leave the terminal open. The page opens at [127.0.0.1:8756](http://127.0.0.1:8756).
 3. Choose **Schools → First live trial**. It opens paused at dawn on day four. Look in **Chronicle** for the conversations, **Games** for the bout and **Records** for the results.
 4. To run a new simulation without a model, choose **Schools → New school → Rules only → Create school**, then **Run**. Fighters pick random legal actions without dialogue. Use **Step** to watch one choice or clock change at a time.
 
