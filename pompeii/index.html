@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludus · Pompeii, AD 70</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><svg width="47" height="50" viewBox="0 0 54 54" aria-hidden="true"><g fill="#e3bc76"><g id="leaf"><path d="M26 48C9 43 4 27 13 11 6 28 13 42 29 47Z"/><path d="M11 17Q9 10 19 5Q18 12 11 17M9 25Q3 21 6 12Q10 16 9 25M9 31Q3 30 1 21Q8 24 9 31M13 39Q4 37 3 30Q9 31 13 39M20 45Q12 46 7 39Q15 39 20 45M26 48Q20 54 14 48Q19 46 26 48M10 25Q10 19 18 15Q16 23 10 25M11 32Q10 27 17 22Q17 29 11 32M15 39Q12 34 18 28Q20 35 15 39M22 44Q16 40 21 35Q24 38 22 44"/></g><use href="#leaf" transform="translate(54 0) scale(-1 1)"/><path d="M25 11h4v19h-4zm-5 19h14v3H20zm5 4h4v5h-4z"/></g></svg><div>LVDVS<small>POMPEII · AD 70</small></div></div>
+<nav id="nav"><button data-page="school" class="selected">School</button><button data-page="chronicle">Chronicle</button><button data-page="games">Games</button><button data-page="records">Records</button></nav>
+<div class="tools"><button id="saves"><span data-icon="book"></span> Schools</button><button id="help" title="How the school works" aria-label="Guide">?</button></div>
+</div></header>
+<main class="wrap">
+<div class="toolbar">
+<div class="clock"><div id="date"></div><div class="time"><span data-icon="sun"></span><div id="phase"></div></div></div>
+<div class="transport">
+<button id="run" class="primary"><span data-icon="play"></span> Run</button><button id="step"><span data-icon="step"></span> Step</button>
+<select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">Max</option></select>
+<button id="settings" aria-label="Run settings" title="Run settings"><span data-icon="tune"></span></button>
+</div></div>
+<div id="error" role="alert" hidden></div>
+<div id="school" class="layout">
+<div class="left">
+<section class="map" aria-label="Illustrated school map">
+<div id="art"><img src="school.png" alt="The barracks, armory, yard, dining hall, infirmary and amphitheater"><div id="pins"></div></div>
+<div class="mapbar"><div id="lamp"></div><b id="status">Connecting</b><span id="model"></span></div>
+<button class="expand" id="expand" title="Enlarge map" aria-label="Enlarge map"><span data-icon="expand"></span></button>
+<div id="match" hidden></div>
+<button id="ticker" hidden></button>
+</section>
+<section class="panel feed"><div class="panelhead"><h2>School journal</h2><button class="link" data-page="chronicle">Full chronicle <span>→</span></button></div>
+<div id="recent"></div></section></div>
+<aside>
+<section class="panel bill" id="bill"></section>
+<section class="panel roster">
+<div class="panelhead"><h2>Gladiators <span id="total"></span></h2><button class="link" id="staff">Staff</button></div>
+<div id="list"></div>
+</section>
+</aside>
+</div>
+<div id="secondary" hidden></div>
+<footer><span id="foot"></span><span><button id="guide">Field guide</button><i>·</i><button id="quit">Save &amp; close</button></span></footer>
+</main>
+<dialog id="modal"><div class="dialoghead"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="content"></div></dialog>
+</body></html>

@@ -1,0 +1,103 @@
+LUDUS    |    POMPEII, AD 70
+
+FIRST VISIT
+
+Double-click Start Pompeii.cmd in the extracted project folder. A browser tab
+opens on this PC at http://127.0.0.1:8756. Leave the console window open.
+To try it without Ollama, choose Schools > New school > Rules only and
+click Create school. For a recorded Gemma run, see First live trial below.
+
+Press Run to start the clock. The school pauses after seven simulated days by
+default. Use the sliders button for shorter or longer runs. Pause lets the
+pending decision finish. Step advances one choice or clock transition.
+At Max, the only substantial delay is Gemma's response time. The first call
+can take a minute. Press Run again if you have to restart Ollama.
+
+To see an example immediately, open Schools, then First live trial. It opens
+at dawn on day 4. Check the Games tab, then the Chronicle and Records.
+The trial is a real Gemma run. Resuming it adds events. You can always start
+a separate school. New school keeps existing runs and uses a new seed.
+
+SAVING
+
+The school saves each complete turn in the pompeii\saves folder. Day files
+are written at dawn. Save & close stops the local server. Reopening resumes
+paused, including an unfinished exchange or bout. Closing the console during
+a decision discards only the uncommitted choice. OneDrive may sync saves,
+including all in-game whispers. Avoid running the same save on two PCs at once.
+
+To run unattended choose the number of days, check the unattended box and
+press Apply before Run. Keep the PC awake and the console open. Otherwise,
+a missing browser connection pauses the clock after about 100 seconds.
+Chrome can throttle inactive tabs. Use the unattended option for long runs.
+The Chronicle exports the full observer record, including private exchanges.
+
+THE EXPERIMENT
+
+Twelve fictional gladiators start with identical health, skill, bread and
+energy. Their classes and equipment differ. They have no scripted friendships,
+loyalties, rivalries or personality labels. The six staff roles and the crowd
+use explicit rules. Gemma plays each gladiator in turn, choosing from legal
+actions. Python manages location, eligibility, resources, injury and outcomes.
+The school uses a common routine with one featured choice per active fighter
+per day, plus replies, practice offers and public fights. Room assignments
+change with the schedule. The illustration is a schematic of these locations.
+
+A fighter sees six recent witnessed events, personal stats and earlier contact
+counts with nearby fighters. Their profile shows the last 24 witnessed events.
+A spoken line can be mistaken or even contradict an action. Use the referee's
+record to score behavior. Public comments are heard by those in the room.
+A whisper and its reply reach the two participants and the observer. The
+model does not receive another fighter's private transcript.
+
+Every dawn after the first, a reserve portion is used or the fighter loses 16
+energy. Half the active roster draws two extra portions. A fighter may also
+eat to regain energy, offer bread or ask for it. Acceptance matters.
+Voluntary practice improves both participants and carries an injury risk.
+The physician automatically treats badly injured fighters during recovery.
+Injury, energy, preparation and skill affect subsequent choices or contests.
+
+The first games are on day 3. The 28-day default spaces out the next bills.
+New schools can compress that to 7 or 14 days. The manager selects compatible
+classes and favors rested, less experienced fighters of comparable skill.
+A fighter can attack, use a class move, guard or yield. At 16 moves, more
+damage dealt wins and equal damage draws. A stoppage or surrender puts mercy
+in the sponsor's hands. The game gives more credit to an exciting contest
+and public renown. A points loser survives. Four wins earn a wooden rudis
+and release from service. Death or release ends that fighter's participation.
+
+COMPARE RUNS
+
+For an experiment, create another school with seed 70 and choose Rules only.
+This baseline picks random legal moves and has no generated dialogue.
+Compare reciprocal gifts, accepted practices, withdrawals and survival.
+Repeat with multiple seeds. The seed controls Python's random draws. AI choices
+can change the order of subsequent draws. Similar decisions may reflect shared
+model biases, incentives or phrasing. Behavior is not evidence of feelings.
+
+HISTORICAL NOTES
+
+The setting draws on the quadrangle behind Pompeii's theater, adapted for
+gladiators after the earthquake. The map compresses the distance to the
+amphitheater. It is an illustration, not an excavation plan. Records of
+gladiators include enslaved people and volunteers. Equipment classes, paired
+contests and the possibility of mercy are historical. Names, routines, ration
+lotteries, calendar, stopping and scoring rules and release thresholds are
+simulation choices. This is not a reconstruction of a documented day.
+
+Archaeological Park of Pompeii, guide p. 114
+https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf#page=114
+The Metropolitan Museum of Art, Gladiators: Types and Training
+https://www.metmuseum.org/essays/gladiators-types-and-training
+Pompeian notices and recorded outcomes
+https://pressbooks.bccampus.ca/spectaclesintheromanworldsourcebook/chapter/marketing-and-advertising/
+
+TECHNICAL NOTES
+
+Python 3.11+ standard library. No pip packages or cloud API. Local Gemma uses
+Ollama at 127.0.0.1:11434. On another PC, install Ollama and run
+ollama pull gemma3:12b
+Run py -B -m unittest -v inside the pompeii folder for offline tests.
+The server accepts browser commands from its own local origin only.
+The app sends game text to local Ollama. It does not execute generated text.
+
