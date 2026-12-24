@@ -182,6 +182,11 @@ class Clock:
                 continue
         return out
 
+class SchoolServer(ThreadingHTTPServer):
+    # On Windows address reuse lets two launchers serve the same saves at once.
+    # Let the second launcher reconnect to the first instance instead.
+    allow_reuse_address = os.name != "nt"
+
 class View(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def send(self,data,mime="application/json",status=200,download=None):
@@ -241,7 +246,7 @@ if __name__=="__main__":
         PORT=8759
         URL=f"http://127.0.0.1:{PORT}"
     try:
-        server=ThreadingHTTPServer(("127.0.0.1",PORT),View)
+        server=SchoolServer(("127.0.0.1",PORT),View)
     except OSError:
         try:
             import http.client
