@@ -14,7 +14,7 @@ click Create school. For a recorded Gemma run, see First live trial below.
 Press Run to start the clock. The school pauses after seven simulated days by
 default. Use the sliders button for shorter or longer runs. Pause lets the
 pending decision finish. Step advances one choice or clock transition.
-At Max, the only substantial delay is Gemma's response time. The first call
+At Max, the only substantial delay is the model's response time. The first call
 can take a minute. Press Run again if you have to restart Ollama.
 
 To see an example immediately, open Schools, then First live trial. It opens
@@ -41,8 +41,8 @@ THE EXPERIMENT
 Twelve fictional gladiators start with identical health, skill, bread and
 energy. Their classes and equipment differ. They have no scripted friendships,
 loyalties, rivalries or personality labels. The six staff roles and the crowd
-use explicit rules. Gemma plays each gladiator in turn, choosing from legal
-actions. Python manages location, eligibility, resources, injury and outcomes.
+use explicit rules. The selected Ollama model plays each gladiator in turn,
+choosing from legal actions. Python manages location, eligibility, resources, injury and outcomes.
 The school uses a common routine with one featured choice per active fighter
 per day, plus replies, practice offers and public fights. Room assignments
 change with the schedule. The illustration is a schematic of these locations.
@@ -98,12 +98,16 @@ https://pressbooks.bccampus.ca/spectaclesintheromanworldsourcebook/chapter/marke
 
 TECHNICAL NOTES
 
-Python 3.11+ standard library, managed with uv. No third-party Python packages
-or cloud API. Local Gemma uses
-Ollama at 127.0.0.1:11434. On another PC, install Ollama and run
+Python 3.11+ standard library, managed with uv. No third-party Python packages.
+By default, inference uses Ollama at http://127.0.0.1:11434 and gemma3:12b.
+On the Ollama host, install Ollama and run
 ollama pull gemma3:12b
 From the project folder, run offline tests with:
 uv run --locked python -B -m unittest discover -s pompeii -v
 The server accepts browser commands from its own local origin only.
-The app sends game text to local Ollama. It does not execute generated text.
+To override the Ollama host or model, set POMPEII_BASE_URL and POMPEII_MODEL
+before launch (see the README for examples). Saved schools keep their original
+model tag. Rules-only schools do not use Ollama.
+The app sends game text, including private exchanges, to the configured Ollama
+server; use a trusted host. It does not execute generated text.
 

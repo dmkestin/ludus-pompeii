@@ -2,7 +2,9 @@
 from datetime import date, timedelta
 import http.client
 import json
+import os
 import random
+from urllib.parse import urlsplit
 
 NAMES = "Felix Dama Maro Rufus Afer Varro Celer Strabo Titus Syros Gallus Victor".split()
 KITS = {
@@ -33,6 +35,29 @@ STAFF = [
     ("Priscus","Summa rudis","Referees contests and calls a halt.")
 ]
 MODEL = "gemma3:12b"
+OLLAMA_URL = "http://127.0.0.1:11434"
+
+def configured_model():
+    model = os.environ.get("POMPEII_MODEL", MODEL).strip()
+    if not model or model == "Rules":
+        raise ValueError("POMPEII_MODEL must be a nonempty Ollama model tag, not Rules.")
+    return model
+
+def ollama_endpoint():
+    """Parse an operator-supplied HTTP(S) base URL, not a browser-supplied URL."""
+    raw = os.environ.get("POMPEII_BASE_URL", OLLAMA_URL)
+    try:
+        if any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in raw):
+            raise ValueError()
+        endpoint = urlsplit(raw)
+        if (endpoint.scheme not in ("http", "https") or not endpoint.hostname
+                or endpoint.username is not None or endpoint.password is not None
+                or "?" in raw or "#" in raw or endpoint.port == 0):
+            raise ValueError()
+    except ValueError as exc:
+        raise ValueError("POMPEII_BASE_URL must be an HTTP(S) Ollama base URL without credentials, query or fragment.") from exc
+    return endpoint
+
 def living(s):
     return [p for p in s["people"] if p["status"]=="Active"]
 
@@ -40,7 +65,8 @@ def today(s):
     d = date(70,4,1) + timedelta(days=s["day"]-1)
     return f"{d.day} {d:%B} · AD {d.year}"
 
-def fresh(seed, mode=MODEL, interval=28):
+def fresh(seed, mode=None, interval=28):
+    if mode is None: mode=configured_model()
     s=dict(seed=seed,mode=mode,interval=interval,day=1,phase=0,turn=0,
            events=[],people=[],ties={},pair=[],queue=[],duel=None,results=[],games=3,
            closed="",seq=0,calls=0,answers=0,dayStart=0)
@@ -252,16 +278,19 @@ def infer(s):
     names=[NAMES[i] for i in peers] or ["None"]
     fields={"words":{"type":"string"},"target":{"type":"string","enum":names},
             "action":{"type":"string","enum":actions}}
-    payload={"model":MODEL,"stream":False,"format":{"type":"object","properties":fields,
+    model=s["mode"]
+    payload={"model":model,"stream":False,"format":{"type":"object","properties":fields,
              "required":list(fields),"additionalProperties":False},
              "messages":[{"role":"system","content":role},{"role":"user","content":json.dumps(context,ensure_ascii=False)}],
              "options":{"num_ctx":4096,"num_predict":120,"temperature":0.88}}
-    c=http.client.HTTPConnection("127.0.0.1",11434,timeout=180)
+    endpoint=ollama_endpoint()
+    connection=http.client.HTTPSConnection if endpoint.scheme=="https" else http.client.HTTPConnection
+    c=connection(endpoint.hostname,endpoint.port,timeout=180)
     try:
-        c.request("POST","/api/chat",json.dumps(payload),{"Content-Type":"application/json"})
+        c.request("POST",endpoint.path.rstrip("/")+"/api/chat",json.dumps(payload),{"Content-Type":"application/json"})
         r=c.getresponse()
         if r.status==404:
-            raise RuntimeError("Gemma 3 12B is missing. Pull gemma3:12b in Ollama or start a Rules school.")
+            raise RuntimeError(f"Ollama returned 404 for {model}. Check POMPEII_BASE_URL and pull {model} on the Ollama host, or start a Rules school.")
         if r.status!=200:
             raise RuntimeError(f"Ollama returned {r.status}. Check Ollama and press Run to retry.")
         obj=json.loads(json.loads(r.read(65536))["message"]["content"])
@@ -270,9 +299,9 @@ def infer(s):
             raise ValueError()
         return obj["action"], NAMES.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
     except (KeyError,ValueError,TypeError,RecursionError) as exc:
-        raise RuntimeError("Gemma returned an incomplete choice. Press Run to retry this turn.") from exc
+        raise RuntimeError(f"{model} returned an incomplete choice. Press Run to retry this turn.") from exc
     except (http.client.HTTPException,OSError) as exc:
-        raise RuntimeError("No reply from Ollama. Open Ollama from Start, then press Run to retry.") from exc
+        raise RuntimeError(f"No reply from Ollama at {endpoint.geturl()}. Check the Ollama server and press Run to retry.") from exc
     finally:
         c.close()
 
@@ -493,7 +522,7 @@ def advance(s,decision=None):
     if i is not None:
         actions,peers=choice_set(s)
         if decision is None:
-            if s["mode"]==MODEL:
+            if s["mode"]!="Rules":
                 decision=infer(s)
             else:
                 decision=(rng.choice(actions),rng.choice(peers) if peers else None,"")
