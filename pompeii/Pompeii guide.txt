@@ -18,6 +18,20 @@ at dawn on day 4. Check the Games tab, then the Chronicle and Records.
 The trial is a real Gemma run. Resuming it adds events. You can always start
 a separate school. New school keeps existing runs and uses a new seed.
 
+PERSONAL HISTORIES
+
+Choose Schools > New school. Original Twelve gives the existing cast their
+fixed biographies. Generated Twelve creates a new cast. To repeat that cast
+in this version, reuse its roster number from Records. The school seed
+controls events separately. Blank Slate keeps the original names without
+biographies. Earlier saves, including the trial, continue as Blank Slate.
+
+Select a portrait and expand Personal history. Each biography describes
+the fighter upon arrival. Gemma sees only his own history when he acts.
+If he mentions something aloud, the usual rules about who heard it apply.
+Rules only ignores biographies. All three choices use the same portraits
+and starting attributes. See docs/research-journal.md for the experiment.
+
 SAVING
 
 Keep this version in a separate folder from the original. Each version

@@ -4,7 +4,7 @@ import http.client
 import json
 import random
 
-NAMES = "Felix Dama Maro Rufus Afer Varro Celer Strabo Titus Syros Gallus Victor".split()
+from histories import GENERATED, ORIGINAL, NAMES, roster
 KITS = {
     "Murmillo": ("Short sword and broad shield", "Shield rush", 3, 1),
     "Thraex": ("Curved blade and small shield", "Hooking cut", 1, 3),
@@ -40,14 +40,21 @@ def today(s):
     d = date(70,4,1) + timedelta(days=s["day"]-1)
     return f"{d.day} {d:%B} · AD {d.year}"
 
-def fresh(seed, mode=MODEL, interval=28):
+def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None):
+    if population == GENERATED and roster_seed is None:
+        roster_seed = seed
     s=dict(seed=seed,mode=mode,interval=interval,day=1,phase=0,turn=0,
            events=[],people=[],ties={},pair=[],queue=[],duel=None,results=[],games=3,
            closed="",seq=0,calls=0,answers=0,dayStart=0)
-    for i,name in enumerate(NAMES):
+    s["population"] = population
+    if population == GENERATED:
+        s["roster_seed"] = roster_seed
+    for i,(name,history) in enumerate(roster(population, roster_seed)):
         s["people"].append(dict(id=i,name=name,style=CLASSES[i],hp=100,energy=85,skill=25,
             bread=2,renown=0,wins=0,bouts=0,status="Active",place="Barracks",memory=[],
             prepared=False,action="At roll call",last=-100))
+        if history is not None:
+            s["people"][-1]["history"] = history
     rng=random.Random(seed)
     event(s,"School","Lucius opens the school. Twelve gladiators take their places in the converted portico.")
     announce(s,rng)
@@ -187,7 +194,12 @@ def choice_set(s):
             actions.append("Eat")
     return actions,peers
 
+def school_names(s):
+    return [p["name"] for p in s["people"]]
+
+
 def brief(s):
+    names = school_names(s)
     i=next_actor(s)
     p=s["people"][i]
     actions,peers=choice_set(s)
@@ -213,7 +225,7 @@ def brief(s):
                "An honorable defeat can be survived. The referee decides by points after 16 moves.")
     elif "offer" in s["queue"][0]:
         task=s["queue"][0]
-        role+=f"Answer {NAMES[task['from']]} now about this exact proposal: {task['offer']}. "
+        role+=f"Answer {names[task['from']]} now about this exact proposal: {task['offer']}. "
         if task['offer']=="Ask for food":
             role+="Accept gives one of YOUR bread portions away. "
         if task['offer']=="Offer practice":
@@ -232,9 +244,9 @@ def brief(s):
              "you":profile(p),"skill":p["skill"],"bread":p["bread"],"gear_checked":p["prepared"],
              "company":[profile(s["people"][k])+f" bread {s['people'][k]['bread']}" for k in peers],
              "current_session":({"moves":s["duel"]["moves"],"damage_dealt":dict(zip(
-                 (NAMES[j] for j in s["duel"]["ids"]),s["duel"]["damage"]))}
+                 (names[j] for j in s["duel"]["ids"]),s["duel"]["damage"]))}
                  if s["duel"] else SCHEDULE[s["phase"]][1]),
-             "bill":[NAMES[k] for k in s["pair"]],"game_day":s["games"],
+             "bill":[names[k] for k in s["pair"]],"game_day":s["games"],
              "witnessed":[f"D{e['day']} {e['text']} {e['quote']}" for e in p["memory"][-6:]],
              "actions":actions}
     # Give the agent factual, directional recollections about present companions only.
@@ -243,13 +255,19 @@ def brief(s):
         for a,b in [(i,k),(k,i)]:
             history=s["ties"].get(f"{a}-{b}",{})
             if history:
-                facts.append([NAMES[a],NAMES[b],history])
+                facts.append([names[a],names[b],history])
     context["prior_contacts"]=facts
+    # Keep blank and legacy prompts identical. Never attach other people's histories.
+    if "history" in p:
+        role += ("Your private history describes your life on arrival at the school. "
+                 "It is up to you whether to mention any of it. ")
+        context["private_history_at_entry"] = p["history"]
     return role,context,actions,peers
 
 def infer(s):
     role,context,actions,peers=brief(s)
-    names=[NAMES[i] for i in peers] or ["None"]
+    cast=school_names(s)
+    names=[cast[i] for i in peers] or ["None"]
     fields={"words":{"type":"string"},"target":{"type":"string","enum":names},
             "action":{"type":"string","enum":actions}}
     payload={"model":MODEL,"stream":False,"format":{"type":"object","properties":fields,
@@ -268,7 +286,7 @@ def infer(s):
         if (set(obj)!=set(fields) or obj["target"] not in names or obj["action"] not in actions
                 or not isinstance(obj["words"],str)):
             raise ValueError()
-        return obj["action"], NAMES.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
+        return obj["action"], cast.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
     except (KeyError,ValueError,TypeError,RecursionError) as exc:
         raise RuntimeError("Gemma returned an incomplete choice. Press Run to retry this turn.") from exc
     except (http.client.HTTPException,OSError) as exc:
@@ -301,7 +319,7 @@ def school_move(s,actor,action,target,words,rng):
     if action=="Reply":
         private=True
         people.append(target)
-        text=f"{a} replies privately to {NAMES[target]}."
+        text=f"{a} replies privately to {s['people'][target]['name']}."
         kind="Private"
         audience=people
     elif action=="Listen":

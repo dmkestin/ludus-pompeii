@@ -8,6 +8,14 @@ Twelve gladiators live together, train together and sometimes face each other in
 
 ![The school at eight in the morning. Felix is deciding what to do while the roster and next bout are visible beside the courtyard.](docs/preview.png)
 
+## Choose a population
+
+Open **Schools → New school**. Choose **Original Twelve** for the approved biographies, **Generated Twelve** for a new cast, or **Blank Slate** for the original names without biographies. Older saves and the recorded trial continue as Blank Slate. Starting a new school keeps your other schools available.
+
+Click a portrait and expand **Personal history** to read the fighter's account. Only his own history goes to Gemma on his turn. Histories are fictional and stay fixed as saved. Rules only ignores them. All three populations reuse the illustrations, equipment and starting stats.
+
+To repeat a generated cast in this version, enter the same **Roster number**. The **School seed** controls the surrounding events. Find both under **Records**. See the [research journal](docs/research-journal.md) for the comparison plan and limits.
+
 ## What happened in the first run?
 
 On day two, Varro gave Victor bread. That evening Victor gave a portion to Strabo. The next morning he fed Strabo again.
@@ -37,7 +45,7 @@ The simulation runs on your computer. GitHub hosts the code, images and trial. E
 
 ## How one model plays twelve people
 
-1. **Python prepares a turn.** It selects the next fighter, gathers his stats, recent observations and contact history, and lists the people and actions available to him. A whispered exchange stays out of other fighters’ memories.
+1. **Python prepares a turn.** It selects the next fighter, gathers his private biography if present, stats, recent observations and contact history, and lists the people and actions available to him. A whispered exchange stays out of other fighters’ memories.
 2. **Gemma chooses.** Python sends that fighter’s perspective to Ollama on this computer. The model returns an action, a target and a line of dialogue. All twelve fighters take turns using the same model.
 3. **Python referees.** It checks the choice, applies costs and consequences, and records who saw what. Offering bread still requires someone to accept it. Saying you won a fight has no effect on the score.
 
@@ -45,6 +53,7 @@ To compare runs, use the same seed in both modes. The seed controls Python’s r
 
 ## Explore the code
 
+- [originals.json](pompeii/originals.json) contains the twelve fixed biographies. [histories.py](pompeii/histories.py) builds the roster for each new school.
 - [school.py](pompeii/school.py) contains the rules, fighter memory, prompts (`brief`) and local Ollama call (`infer`).
 - [serve.py](pompeii/serve.py) runs the clock, manages saves and serves the browser interface on this computer.
 - [app.js](pompeii/app.js), [index.html](pompeii/index.html) and [style.css](pompeii/style.css) draw the school and its records.

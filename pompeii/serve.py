@@ -11,6 +11,7 @@ import threading
 import time
 import webbrowser
 import school as g
+from histories import BLANK, ORIGINAL, GENERATED, POPULATIONS
 
 HOME=Path(__file__).resolve().parent
 PORT=8758
@@ -67,9 +68,9 @@ class Clock:
         self.end=0
         self.error=""
 
-    def create(self,seed,mode,interval):
+    def create(self,seed,mode,interval,population=ORIGINAL,roster_seed=None):
         key=time.strftime("School-%Y%m%d-%H%M%S-")+secrets.token_hex(2)
-        s=g.fresh(seed,mode,interval)
+        s=g.fresh(seed,mode,interval,population,roster_seed)
         (self.folder/key).mkdir()
         put(self.folder/key/"state.json",s)
         self.setkey(key)
@@ -123,7 +124,13 @@ class Clock:
                 mode=body.get("mode")
                 interval=int(body["interval"])
                 if mode not in [g.MODEL,"Rules"] or interval not in (7,14,28): raise ValueError("Unknown school settings")
-                self.create(int(body["seed"])%10000000,mode,interval)
+                population=body.get("population", ORIGINAL)
+                if population not in POPULATIONS:
+                    raise ValueError("Unknown population.")
+                roster_seed=body.get("roster_seed")
+                if population==GENERATED and roster_seed is None:
+                    roster_seed=secrets.randbelow(10_000_000)
+                self.create(int(body["seed"])%10000000,mode,interval,population,roster_seed)
             else:
                 key=body["key"]
                 new=self.load(key)
@@ -177,7 +184,8 @@ class Clock:
             try:
                 s=self.load(k)
                 out.append({"key":k,"day":s["day"],"seed":s["seed"],"mode":s["mode"],
-                            "calls":s["calls"],"interval":s["interval"]})
+                            "calls":s["calls"],"interval":s["interval"],
+                            "population":s.get("population",BLANK),"roster_seed":s.get("roster_seed")})
             except (ValueError,OSError,KeyError):
                 continue
         return out
@@ -215,9 +223,14 @@ class View(BaseHTTPRequestHandler):
             if name=="schools": return self.send(clock.archive())
             if name=="journal": return self.send(clock.history())
             if name=="export":
-                rows=[f"Pompeii | {clock.key} | {clock.s['mode']} | Seed {clock.s['seed']}",""]
+                s=clock.s
+                names=g.school_names(s)
+                population=s.get("population",BLANK)
+                if population==GENERATED:
+                    population+=f" | Roster {s['roster_seed']}"
+                rows=[f"Pompeii | {clock.key} | {s['mode']} | Seed {s['seed']} | {population}",""]
                 for e in clock.history():
-                    quote=' '+g.NAMES[e.get("speaker",e["who"][0])]+': “'+e['quote']+'”' if e['quote'] else ''
+                    quote=' '+names[e.get("speaker",e["who"][0])]+': “'+e['quote']+'”' if e['quote'] else ''
                     rows.append(f"Day {e['day']}  {e['time']}   [{e['kind']}]  {e['text']}{quote}")
                 return self.send("\r\n".join(rows).encode("utf-8-sig"),"text/plain; charset=utf-8",download=clock.key+".txt")
             if name=="identity": return self.send({"app":"Ludus Pompeii","home":str(HOME)})

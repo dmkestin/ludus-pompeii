@@ -1,4 +1,22 @@
 *{box-sizing:border-box}
+.enrollment fieldset{border:0;padding:0;margin:0;min-width:0}
+.enrollment legend{font:21px var(--serif);padding:0;margin-bottom:8px}
+.enrollment fieldset label{display:flex;gap:12px;margin:0 0 7px;padding:11px 12px;border:1px solid var(--edge);border-radius:7px;cursor:pointer}
+.enrollment fieldset label:has(:checked){background:#f7edd9;border-color:#a78347}
+.enrollment fieldset input{flex:none;width:16px;height:16px;margin:3px 0 0;align-self:flex-start;accent-color:var(--wine)}
+.enrollment small{display:block;margin-top:2px}
+.enrollment #rosterRow{padding:6px 0}
+.schoolFields{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.schoolFields label{margin:0;min-width:0}
+.background{margin:19px 0;padding:16px;border:1px solid var(--edge);border-radius:8px;background:#f6efdf}
+.background .kicker{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.background dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;font-size:14px;margin:13px 0}
+.background dt{color:#6f6150}
+.background dd{margin:0;overflow-wrap:anywhere}
+.background summary{font-weight:600;color:var(--wine);cursor:pointer;border-top:1px solid var(--edge);padding-top:10px}
+.background details small{display:block;margin:8px 0}
+.background details p{font:17px/1.5 var(--serif);margin:12px 0 0}
+@media(max-width:420px){.background{padding:12px}.background dl{gap:6px 10px}.enrollment .schoolFields{grid-template-columns:1fr}}
 :root{--ink:#302a23;--mute:#776e60;--wine:#8b362b;--paper:#faf7ee;--edge:#d9d0bf;--gold:#c59852;--green:#46694d;--serif:Georgia,'Times New Roman',serif}
 body{background:#eee8dc;color:var(--ink);font:15px/1.45 'Segoe UI',Arial,sans-serif;margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -142,7 +160,7 @@ a{color:var(--wine)}
 .save{display:block;width:100%;padding:14px 20px;text-align:left;border-top:1px solid var(--edge)}
 .save small,.save b{display:block}
 dialog label{display:block;margin:12px 0}
-dialog label>input:not([type=checkbox]),dialog label>select{display:block;width:100%;margin-top:4px}
+dialog label>input[type=number],dialog label>select{display:block;width:100%;margin-top:4px}
 input[type=checkbox]{accent-color:var(--wine)}
 .notice{background:#f1e7d3;padding:12px 14px;border-radius:5px;margin:12px 0;font-size:14px}
 #match{position:absolute;top:12px;right:12px;background:#251f1ee8;color:white;border-radius:4px;padding:8px 11px;font-size:13px}

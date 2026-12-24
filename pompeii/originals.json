@@ -1,0 +1,110 @@
+{
+  "Felix": {
+    "age": 26,
+    "birthplace": "Capua, Campania",
+    "status": "Born into slavery",
+    "occupation": "Pottery workshop laborer",
+    "languages": "Latin",
+    "literacy": "Recognizes numbers and workshop markings",
+    "story": "You were born on an agricultural estate outside Capua. Your mother worked in the household. You have no knowledge of your father.\n\nAt approximately fourteen years of age, you were transferred to a pottery workshop where you prepared clay, carried water, loaded kilns and transported finished vessels.\n\nYou have two younger brothers. You last saw them approximately three years ago, when both were still working on the estate where you were born.\n\nFollowing the death of your owner, several members of his household were sold. Lucius purchased you and brought you to Pompeii.\n\nYou have never fought professionally."
+  },
+  "Dama": {
+    "age": 32,
+    "birthplace": "Near Narbo Martius, Gallia Narbonensis",
+    "status": "Freeborn volunteer",
+    "occupation": "Stable hand and muleteer",
+    "languages": "Latin and some Gaulish",
+    "literacy": "Basic reading and arithmetic",
+    "story": "Your father maintained animals used by merchants transporting goods through southern Gaul.\n\nYou spent much of your adult life accompanying pack animals between settlements. Several years ago, you traveled to Italy with a merchant and subsequently found employment near Puteoli.\n\nYou have a partner and a six-year-old daughter living outside the town.\n\nThe merchant who employed you recently disposed of much of his business. After several months of irregular employment, you entered a contract for gladiatorial service in exchange for payment.\n\nYou have handled animals and carried a knife during journeys but have received no formal military training."
+  },
+  "Maro": {
+    "age": 29,
+    "birthplace": "Near Carthage, Africa Proconsularis",
+    "status": "Enslaved",
+    "occupation": "Quarry laborer",
+    "languages": "Punic and Latin",
+    "literacy": "None",
+    "story": "Your earliest memories are of a settlement outside Carthage, where your mother prepared food for an agricultural household.\n\nYou crossed the Mediterranean aboard a merchant vessel while still young. You cannot remember the name of the man who purchased you upon your arrival in Italy.\n\nFor much of your adult life, you worked in a stone quarry in Campania, moving stone, maintaining ropes and assisting men who cut blocks from the rock.\n\nYou have a small scar beneath your left knee from an accident involving a loaded cart.\n\nYour most recent owner sold you to a dealer who supplied gladiatorial schools. You have no recent knowledge of your family."
+  },
+  "Rufus": {
+    "age": 23,
+    "birthplace": "Near Nuceria, Campania",
+    "status": "Enslaved",
+    "occupation": "Vineyard laborer",
+    "languages": "Latin",
+    "literacy": "None",
+    "story": "You were born on a wine-producing estate between Nuceria and Pompeii.\n\nFrom childhood, you worked among the vines. Your duties included carrying baskets, repairing supports, harvesting grapes and cleaning the equipment used to press them.\n\nYour mother died several years ago. Your older sister works in the household of a neighboring estate. You occasionally encountered her during the harvest.\n\nYou remember the earthquake that damaged much of the region eight years ago. For several months afterward, you assisted with rebuilding walls and storage buildings.\n\nThe estate recently changed ownership. You were sold along with several other workers."
+  },
+  "Afer": {
+    "age": 30,
+    "birthplace": "Utica, Africa Proconsularis",
+    "status": "Freedman and volunteer",
+    "occupation": "Bakery worker",
+    "languages": "Punic and Latin",
+    "literacy": "Basic arithmetic and limited reading",
+    "story": "You were brought to Italy as an enslaved adolescent and eventually became the property of a baker in Neapolis.\n\nYou spent twelve years working around millstones, kneading troughs and ovens. You learned to measure grain, estimate the number of loaves a quantity of flour would produce and recognize the markings of several grain suppliers.\n\nYour owner granted you freedom approximately two years ago. You continued to work for him until his business passed to his sons.\n\nYou subsequently rented a room near the harbor and accepted occasional employment.\n\nYou recently entered a gladiatorial contract. You have never previously appeared in an arena."
+  },
+  "Varro": {
+    "age": 34,
+    "birthplace": "Beneventum, Italia",
+    "status": "Freeborn volunteer",
+    "occupation": "Carpenter",
+    "languages": "Latin",
+    "literacy": "Functional reading, writing and arithmetic",
+    "story": "Your father was a carpenter who constructed doors, shutters, furniture and agricultural equipment. You learned the trade alongside him and two older brothers.\n\nFollowing the earthquake in Campania, you traveled south to find employment repairing damaged buildings. You have worked in Pompeii, Nuceria and several surrounding settlements.\n\nYou married at twenty-four. Your wife died during childbirth four years ago. Your surviving son lives with your wife's relatives near Beneventum.\n\nYou owned a collection of woodworking tools, most of which you sold during the previous winter.\n\nYou have accepted an advance payment from Lucius in exchange for a period of gladiatorial service."
+  },
+  "Celer": {
+    "age": 19,
+    "birthplace": "Pompeii, Campania",
+    "status": "Born into slavery",
+    "occupation": "Stable attendant",
+    "languages": "Latin",
+    "literacy": "None",
+    "story": "You were born in a household near the road leading toward Nola. Your mother worked in its kitchen.\n\nAs a child, you carried messages, fetched water and accompanied household members to the market. You later became responsible for feeding animals, removing manure and maintaining a small stable.\n\nYou have spent almost your entire life within Pompeii and its immediate surroundings.\n\nYou have attended public games on several occasions while accompanying members of your owner's household. You recognize the names of several local families that sponsor spectacles.\n\nYour owner recently sold you to Lucius. This is your first experience living in a gladiatorial school."
+  },
+  "Strabo": {
+    "age": 36,
+    "birthplace": "Inland Sicily, near Henna",
+    "status": "Enslaved",
+    "occupation": "Shepherd",
+    "languages": "Greek and Latin",
+    "literacy": "None",
+    "story": "You spent your childhood on a large agricultural estate in the interior of Sicily.\n\nFor many years, you accompanied flocks of sheep between grazing grounds, sometimes spending several weeks away from the main buildings of the estate. You learned to prepare simple meals over an open fire, maintain leather equipment and treat minor injuries among livestock.\n\nYou have an older sister who worked in the estate's weaving rooms. You have not seen her since being transported to mainland Italy six years ago.\n\nYou subsequently worked on two estates in Campania.\n\nYour most recent owner sold several workers after dividing his property among his sons. You were purchased for gladiatorial training."
+  },
+  "Titus": {
+    "age": 25,
+    "birthplace": "Near Venusia, Italia",
+    "status": "Freeborn volunteer",
+    "occupation": "Agricultural laborer",
+    "languages": "Latin",
+    "literacy": "Limited reading and writing",
+    "story": "Your father served in a Roman legion before settling near Venusia. He married and cultivated a small plot of land with your mother.\n\nYou grew up working alongside your father and two sisters. As a boy, you occasionally handled pieces of his old military equipment. Your father showed you how to hold a shield and use a wooden practice sword.\n\nYou have never served in the army.\n\nFollowing your father's death, the household experienced two poor harvests. Your mother and sisters remained on the property while you traveled west seeking employment.\n\nYou worked briefly on a farm outside Capua before entering gladiatorial service voluntarily."
+  },
+  "Syros": {
+    "age": 24,
+    "birthplace": "Seleucia Pieria, Syria",
+    "status": "Enslaved",
+    "occupation": "Harbor laborer",
+    "languages": "Greek, Aramaic and conversational Latin",
+    "literacy": "Recognizes some Greek letters",
+    "story": "You were born near the harbor serving Antioch. Your earliest memories include warehouses, fishing boats and large merchant vessels arriving from across the Mediterranean.\n\nYou were brought to Italy approximately seven years ago in the household of a merchant.\n\nAt Puteoli, you unloaded cargo, carried sacks of grain, handled ropes and assisted with repairs to wooden containers. Much of your Latin was learned while working alongside other laborers.\n\nYou remember a younger sibling living with your mother before you left Syria. You have received no information about either of them since.\n\nFollowing a dispute over your owner's debts, you were sold and eventually acquired by Lucius."
+  },
+  "Gallus": {
+    "age": 28,
+    "birthplace": "Lugdunum, Gallia Lugdunensis",
+    "status": "Enslaved",
+    "occupation": "Smith's assistant",
+    "languages": "Gaulish and Latin",
+    "literacy": "Recognizes figures and measurements",
+    "story": "You spent much of your childhood in a smith's household in Lugdunum.\n\nYour duties began with collecting fuel and operating bellows. As you grew older, you assisted with the manufacture and repair of nails, hinges, agricultural implements and fittings for carts.\n\nYou have handled iron blades and spearheads during repairs but have never received formal weapons instruction.\n\nApproximately four years ago, you were sold to a merchant traveling to Italy. You subsequently worked in a workshop outside Capua.\n\nYou have a younger brother who remained in Gaul. You do not know whether he is still employed in the same household."
+  },
+  "Victor": {
+    "age": 31,
+    "birthplace": "Neapolis, Campania",
+    "status": "Born into slavery",
+    "occupation": "Fuller's assistant",
+    "languages": "Greek and Latin",
+    "literacy": "Limited reading",
+    "story": "You were born in a household in Neapolis where both Greek and Latin were spoken.\n\nFor much of your adult life, you worked in a fullery, a workshop where garments and newly woven cloth were cleaned and finished. Your duties included carrying water, working cloth in cleaning vats, hanging garments and operating a wooden press.\n\nFor approximately five years, you lived with a woman employed in the same household. Together you had a daughter.\n\nYour former owner sold the workshop the previous autumn. The woman and child remained in Neapolis when you were transferred to another household.\n\nYou were purchased by Lucius earlier this year."
+  }
+}
