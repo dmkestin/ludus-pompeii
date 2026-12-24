@@ -31,19 +31,46 @@ ollama pull gemma3:12b
 
 Choose **Schools → New school → Gemma 3 12B → Create school**, then **Run**. The first call can take a while. The first games are on day three. By default, the clock pauses after seven simulated days.
 
-The simulation runs on your computer. GitHub hosts the code, images and trial. Each completed turn saves to `pompeii/saves/`, which Git ignores. The app copies the example there on first launch so you can continue it without changing the original. An exported chronicle includes private conversations between fighters.
+### Use a remote Ollama server or a different model
+
+By default, the application uses `http://127.0.0.1:11434` and `gemma3:12b`. Set either of these environment variables before starting the application to override the defaults:
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| `POMPEII_BASE_URL` | Ollama HTTP(S) base URL (not the `/api/chat` endpoint) | `http://127.0.0.1:11434` |
+| `POMPEII_MODEL` | Ollama model tag for new schools | `gemma3:12b` |
+
+For example, if Ollama is reachable on another computer on your private network, pull `gemma3:4b` on that computer and launch from the project folder:
+
+```sh
+POMPEII_BASE_URL=http://linux-box:11434 POMPEII_MODEL=gemma3:4b ./start-pompeii.sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+$env:POMPEII_BASE_URL = "http://linux-box:11434"
+$env:POMPEII_MODEL = "gemma3:4b"
+& '.\Start Pompeii.cmd'
+```
+
+Replace `linux-box` with your Ollama host. The host must already be running Ollama and be reachable (for example, over a private LAN or Tailscale). Do not expose an unauthenticated Ollama API to the public internet. HTTP sends prompts unencrypted; use a trusted private network or HTTPS. Only configure an endpoint you trust: it receives gladiators' in-game observations and dialogue, including private exchanges.
+
+The configured model appears in **New school**. Existing saves, including the recorded trial, retain their original model tag; when resuming them, that model must be available on the configured Ollama server. Start a new school to use a different model. Alternate models must support Ollama's structured JSON outputs. Rules-only mode never calls Ollama.
+
+The simulation runs on your computer, with inference on the configured Ollama host. GitHub hosts the code, images and trial. Each completed turn saves to `pompeii/saves/`, which Git ignores. The app copies the example there on first launch so you can continue it without changing the original. An exported chronicle includes private conversations between fighters.
 
 ## How one model plays twelve people
 
 1. **Python prepares a turn.** It selects the next fighter, gathers his stats, recent observations and contact history, and lists the people and actions available to him. A whispered exchange stays out of other fighters’ memories.
-2. **Gemma chooses.** Python sends that fighter’s perspective to Ollama on this computer. The model returns an action, a target and a line of dialogue. All twelve fighters take turns using the same model.
+2. **The model chooses.** Python sends that fighter’s perspective to the configured Ollama server. The model returns an action, a target and a line of dialogue. All twelve fighters take turns using the same model.
 3. **Python referees.** It checks the choice, applies costs and consequences, and records who saw what. Offering bread still requires someone to accept it. Saying you won a fight has no effect on the score.
 
-To compare runs, use the same seed in both modes. The seed controls Python’s random draws. Gemma can make different decisions each time, so a seed alone won’t reproduce a conversation.
+To compare runs, use the same seed in both modes. The seed controls Python’s random draws. The model can make different decisions each time, so a seed alone won’t reproduce a conversation.
 
 ## Explore the code
 
-- [school.py](pompeii/school.py) contains the rules, fighter memory, prompts (`brief`) and local Ollama call (`infer`).
+- [school.py](pompeii/school.py) contains the rules, fighter memory, prompts (`brief`) and Ollama call (`infer`).
 - [serve.py](pompeii/serve.py) runs the clock, manages saves and serves the browser interface on this computer.
 - [app.js](pompeii/app.js), [index.html](pompeii/index.html) and [style.css](pompeii/style.css) draw the school and its records.
 

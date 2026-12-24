@@ -53,7 +53,7 @@ class Clock:
         if self.key and self.key in self.files():
             self.s=self.load(self.key)
         else:
-            self.create(70,g.MODEL,28)
+            self.create(70,g.configured_model(),28)
 
     def files(self):
         return {p.name:p for p in self.folder.glob("School-*") if p.is_dir() and (p/"state.json").is_file()}
@@ -87,6 +87,7 @@ class Clock:
         s=self.s
         return dict(key=self.key,revision=self.revision,busy=self.busy,running=self.running,
                     end=self.end,speed=self.speed,error=self.error,auto=self.unattended,
+                    default_model=g.configured_model(),
                     actor=g.next_actor(s),date=g.today(s),time=g.SCHEDULE[s["phase"]][0],
                     period=g.SCHEDULE[s["phase"]][1],staff=g.STAFF,kits=g.KITS,
                     phases=[row[:2] for row in g.SCHEDULE])
@@ -122,7 +123,7 @@ class Clock:
             if op=="new":
                 mode=body.get("mode")
                 interval=int(body["interval"])
-                if mode not in [g.MODEL,"Rules"] or interval not in (7,14,28): raise ValueError("Unknown school settings")
+                if mode not in [g.configured_model(),"Rules"] or interval not in (7,14,28): raise ValueError("Unknown school settings")
                 self.create(int(body["seed"])%10000000,mode,interval)
             else:
                 key=body["key"]
@@ -237,6 +238,11 @@ class View(BaseHTTPRequestHandler):
             return self.send({"error":str(exc)},status=400)
 
 if __name__=="__main__":
+    try:
+        g.configured_model()
+        g.ollama_endpoint()
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
     if "--test" in sys.argv:
         PORT=8757
         URL=f"http://127.0.0.1:{PORT}"
