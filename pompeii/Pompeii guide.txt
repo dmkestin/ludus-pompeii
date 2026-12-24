@@ -2,7 +2,11 @@ LUDUS    |    POMPEII, AD 70
 
 FIRST VISIT
 
-Double-click Start Pompeii.cmd in the extracted project folder. A browser tab
+Install uv (https://docs.astral.sh/uv/getting-started/installation/).
+On Windows, double-click Start Pompeii.cmd in the extracted project folder.
+On macOS or Linux, run the following command from the project folder:
+uv run --locked python -B -X utf8 pompeii/serve.py
+A browser tab
 opens on this PC at http://127.0.0.1:8756. Leave the console window open.
 To try it without Ollama, choose Schools > New school > Rules only and
 click Create school. For a recorded Gemma run, see First live trial below.
@@ -94,10 +98,12 @@ https://pressbooks.bccampus.ca/spectaclesintheromanworldsourcebook/chapter/marke
 
 TECHNICAL NOTES
 
-Python 3.11+ standard library. No pip packages or cloud API. Local Gemma uses
+Python 3.11+ standard library, managed with uv. No third-party Python packages
+or cloud API. Local Gemma uses
 Ollama at 127.0.0.1:11434. On another PC, install Ollama and run
 ollama pull gemma3:12b
-Run py -B -m unittest -v inside the pompeii folder for offline tests.
+From the project folder, run offline tests with:
+uv run --locked python -B -m unittest discover -s pompeii -v
 The server accepts browser commands from its own local origin only.
 The app sends game text to local Ollama. It does not execute generated text.
 
