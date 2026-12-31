@@ -6,7 +6,7 @@ The owner watches the school and chooses what to investigate. A useful result co
 
 ## Pick up the project
 
-Open the existing **ludus-pompeii-v2** folder in Codex. Start with [current status](STATUS.md). You can open a new chat with the following request.
+For active development, open **ludus-pompeii-v3** in Codex. For the released baseline, open **ludus-pompeii-v2**. Start with [current status](STATUS.md). You can open a new chat with the following request.
 
 > Read the Ludus handoff and check the current files. Explain where we left off and recommend one next step. Wait for my approval before changing anything.
 

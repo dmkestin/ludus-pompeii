@@ -1,6 +1,6 @@
 # Ludus · Next decision after v2.0
 
-The [memory comparison](experiments/2026-12-31-memory.md) closes the first v2 cycle. Preserve v2.0 as the reference for later comparisons. No v3 implementation, publication or new paid run is authorized.
+The [memory comparison](experiments/2026-12-31-memory.md) closes the first v2 cycle. Preserve v2.0 as the reference for later comparisons. The owner approved a separate [v3 prototype](https://github.com/dmkestin/ludus-pompeii/tree/development-v3). The original plan below is preserved for context. Ask before any additional paid run.
 
 ## Proposed v3 question
 
@@ -13,7 +13,7 @@ What can fighters invent when the list of legal moves leaves out something they 
 3. The referee proposes a bounded interpretation. Python validates it, handles consent and simultaneous choices, applies costs and seeded rolls, records witnesses and saves the result. An invalid or unsupported proposal cannot change the world. Decide on a clear fallback before implementation.
 4. Test with offline fixtures first. Include impossible demands, conflicting simultaneous attempts, privacy and restarting mid-round. Measure the extra requests separately. Any paid test needs new permission.
 
-If approved, create a separate v3 branch and folder from the complete v2 checkpoint. Give it its own launcher, port, save and test directories. Decide how to account for shared spending before enabling cloud use. Keep v1 and v2 runnable. Start with disposable schools.
+V3 started in a separate folder with its own launcher, ports, spending meter and saves. Keep v1 and v2 runnable. Use disposable schools for tests.
 
 ## Other questions to retain
 

@@ -1,6 +1,6 @@
 # Ludus v2.0 · Start here
 
-**Local handoff · 31 December 2026.** The application is frozen at `3954aba`. The later handoff commit contains the experiment, findings and project instructions. Use the complete checkpoint for future work. The changes are local on `development-v2`. Nothing was pushed, merged or released. V3 is a [proposal](ROADMAP.md).
+**[Ludus v2.0 release](https://github.com/dmkestin/ludus-pompeii/releases/tag/v2.0) · 31 December 2026.** Keep this version for comparisons. The application is frozen at `3954aba`. The study and replay tools are at `9a88cbe`. The release adds documentation updates only. The [v3 prototype](https://github.com/dmkestin/ludus-pompeii/tree/development-v3) has its own folder and branch.
 
 ## First five minutes
 
@@ -20,10 +20,10 @@ The earlier eight-request smoke check and this comparison used separate approval
 - On disposable port 8759, the browser ran two Rules only days with a Hybrid Blank Slate cast. The same 30 archive entries returned after resume, with five bout entries matching the result list. Checked the mobile filter, memory estimate and disabled payment confirmation. Parallel options appeared only for a Hybrid cloud Run. The prior test marker was restored and that server closed.
 - Verified both final states and the older entries at every turn by offline replay. The model's interpretation of the entries remains unknown.
 
-## Next decision
+## Continuing the project
 
-Review the findings and decide whether to approve a separate v3 prototype for improvised actions. Preserve this comparison unchanged. Keep Python in charge of outcomes and leave fighters' intentions open. A separate referee model is a design option.
+For new work, open `ludus-pompeii-v3` in Codex and read its STATUS.md. The owner approved the practice referee prototype there. Its launcher uses port 8760. Preserve this v2 comparison unchanged.
 
 ## Repository context
 
-As checked on 31 December, the local tracking reference for `origin/development-v2` was `56d2f93`. [#5](https://github.com/dmkestin/ludus-pompeii/pull/5) closed unmerged. The open proposals form a separate chain from `main` through [#4 · uv](https://github.com/dmkestin/ludus-pompeii/pull/4), [#2 · Unix launcher](https://github.com/dmkestin/ludus-pompeii/pull/2) and [#3 · configurable Ollama](https://github.com/dmkestin/ludus-pompeii/pull/3). None targets v2. Recheck dependencies, port isolation, saved model handling and endpoint privacy before considering integration. Get owner approval before pushing, merging or publishing.
+GitHub keeps v1 on `main`, v2.0 on `development-v2` and the prototype on `development-v3`. [#5](https://github.com/dmkestin/ludus-pompeii/pull/5) closed unmerged. The open proposals form a separate chain from `main` through [#4 · uv](https://github.com/dmkestin/ludus-pompeii/pull/4), [#2 · Unix launcher](https://github.com/dmkestin/ludus-pompeii/pull/2) and [#3 · configurable Ollama](https://github.com/dmkestin/ludus-pompeii/pull/3). None targets v2. Recheck dependencies, port isolation, saved model handling and endpoint privacy before considering integration. Get owner approval before pushing, merging or publishing.

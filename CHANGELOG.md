@@ -2,7 +2,7 @@
 
 Record changes that affect what the owner can observe, how a school runs or whether older saves still work. Keep unpublished work separate from released versions.
 
-## v2.0 · Local checkpoint · 31 December 2026
+## v2.0 · Release · 31 December 2026
 
 The version includes the features below. The original v1 release and the bundled Classic trial remain available. No save conversion is needed. Check [STATUS.md](STATUS.md) for the current publication state.
 

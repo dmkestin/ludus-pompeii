@@ -4,7 +4,7 @@ Twelve gladiators live together, train together and compete for arena appearance
 
 **Returning to the project?** Open the [current handoff](STATUS.md) and [project index](PROJECT.md). Coding agents start with [AGENTS.md](AGENTS.md). The [field guide](pompeii/Pompeii%20guide.txt) explains the controls and the [research journal](docs/research-journal.md) records observations.
 
-This is the local v2.0 checkpoint. Keep it in its own folder on port 8758. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) uses a separate folder and port 8756. Both can use the same Ollama installation.
+This is the [v2.0 release](https://github.com/dmkestin/ludus-pompeii/releases/tag/v2.0). Keep it in its own folder on port 8758. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) uses a separate folder and port 8756. Both can use the same Ollama installation.
 
 **What did the fighters remember?** Read the [14-day Sol comparison](experiments/2026-12-31-memory.md) or [replay it offline](experiments/README.md).
 
