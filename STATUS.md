@@ -1,6 +1,6 @@
 # Ludus v3 · Practice referee prototype
 
-**Local handoff · 31 December 2026.** Work in `ludus-pompeii-v3` on `development-v3`, branched from the complete v2.0 checkpoint `9a88cbe`. Check `git log -1 --oneline` for the current tip. No push, merge or release. The v2 and v1 folders remain separate and runnable.
+**Development handoff · 31 December 2026.** Work in `ludus-pompeii-v3` on `development-v3`, branched from the complete v2.0 checkpoint `9a88cbe`. Check `git log -1 --oneline` for the current tip. GitHub tracks the [v3 prototype](https://github.com/dmkestin/ludus-pompeii/tree/development-v3) separately from the [v2.0 release](https://github.com/dmkestin/ludus-pompeii/releases/tag/v2.0). V3 has no official release. Check `git status -sb` before resuming. The v2 and v1 folders remain separate and runnable.
 
 ## Start here
 
