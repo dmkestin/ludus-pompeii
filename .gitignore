@@ -8,4 +8,5 @@ Thumbs.db
 pompeii/saves/
 pompeii/test-data/
 experiments/private/
+dist/
 School-*.txt

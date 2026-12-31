@@ -1,5 +1,48 @@
 # Ludus research journal
 
+## Two complete Hybrid schools · 31 December 2026
+
+[Read the v2.0 comparison](../experiments/2026-12-31-memory.md) and [replay procedure](../experiments/README.md). Both seed 70 Sol schools completed 24 bouts. In the memory school, Titus reused a phrase he could see only in older entries. All twelve fighters used it eventually. Public speech increased and drilling decreased in that school. Four matched tests preserved the action when older memories were removed. Only the school without memory produced a rematch. No firm tactical or causal conclusion follows from one pair.
+
+The two cycles and eight follow-ups cost an estimated $2.904560 for 1,063 calls. Both final states and recall lists replayed offline. The earlier eight-request smoke test below was separate. Both permissions have been used.
+
+## Persistent memory and concurrent requests · 31 December 2026
+
+**Question.** Does access to personal history reduce repeated questions or change choices against previous opponents? The first supplied Hybrid Sol run included eight private questions from Titus to Felix about qualification timing. Memory-enabled schools now also provide the next selection date after the cutoff. Fewer questions alone would not establish an effect of retrieved memories.
+
+**Offline checks.** A 365-day seed 70 Rules only comparison with and without memory produced identical interactions, 13,385 decisions and 676 contests. Memory retrieval stayed inside its byte allowance. Simulated opposite arrival order yielded the same prompts and result as serial play. Tested pause, restart with one sealed move, shared reservations, partial reflection failure, previous saves and privacy. A test browser resumed an archive with all 38 entries for one fighter. Local Gemma completed two morning decisions and two combat choices with five or six older entries each on a disposable day 15 fixture.
+
+**Approved Sol check.** Used a synthetic day 15 school following 14 Rules only days. Two morning decisions recalled six and five older entries. The two fighters each recalled five. Paired decisions took 1.22 seconds and four separate reflections took 1.28 seconds, measured once per group. Filler turns were supplied offline. Eight requests used 7,041 input and 259 output tokens with a local estimate of $0.016672 and zero still reserved. No real school, exported conversation or private reflection was used as test input. These timings lack a serial control and the test cannot establish a speedup, tactical adaptation or a full cycle cost.
+
+## Hybrid competition · 31 December 2026
+
+**Question.** When the school requires competition but leaves motives open, do fighters change tactics across meetings? Do they teach, challenge or avoid someone who could keep them out of the arena?
+
+The supplied Classic Sol export through part of day 21 contained 105 completed bread transfers, no practice bouts and eight moves in a single public contest. The rules actively directed attention to rations. This observation prompted a new experiment. Keep the export private.
+
+**Implementation checks.** Hybrid seed 70 with Rules only and Blank Slate reached day 15 in 525 decisions. The browser showed 18 scheduled spars, four accepted challenges, four qualifiers and two public bouts. Three 365-day Rules only checks with seeds 0, 70 and 593 completed 673, 676 and 675 contests. Random choices include early surrender and cannot establish lifelike behavior or predict API consumption.
+
+**Local model check.** A disposable seed 70 Original Twelve school with Gemma 3 12B reached the end of its first ranked bout in 18 decisions. Each fighter wrote an initial priority. Titus chose Shield rush, Strike and Close. Maro chose Guard three times. Titus won 5–0. A subsequent wording change clarifies Study and adds the studied fighter’s equipment to later context. This initial Gemma check stopped after that bout. The later Sol comparison covers a full cycle.
+
+**Proposed observation.** Record repeated matchups, the last four public bouts available for each opponent, each fighter’s current private priority, score, energy, range and moves before drawing conclusions. Compare responses to repeated guards with responses to varied openings. Check whether stated priorities persist or predict choices. The observer can see only the current priority in a profile. Save observations privately while paused. Unchanged behavior and tactical mistakes are useful results too.
+
+Classic Blank Slate still matched commit 56d2f93 across all 1,562 decisions and prompts in three 30-day offline replays. Select Classic for the earlier biography and ration comparisons below.
+
+## Observer-only reflections · 31 December 2026
+
+**Question.** When invited to say something privately at lights out, how often does Gemma refer to a specific witnessed event, repeat a common phrase, invent a detail or stay silent?
+
+The question for each active fighter is “The day has ended. You have a moment to yourself before sleep. Is there anything on your mind? You may respond briefly or remain silent.” Each separate request includes the fighter's own current condition, his biography if supplied and up to six recent witnessed events, including lights out. The response is saved outside the simulation. It cannot inform later requests. It is a generated account and cannot establish the cause of an earlier choice.
+
+**Two-night implementation check.** In a disposable Original Twelve school with seed 70, games every 28 days and local Gemma 3 12B (`b92b218582c5`), the clock reached dawn on day 3 with 27 decisions and 24 separate replies. On night two we paused after two replies and resumed. Both were preserved and each active fighter had exactly one entry.
+
+| Night | Replies | Empty | Contained “I miss” | Contained “ache” or “aches” |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 12 | 0 | 11 | 8 |
+| 2 | 12 | 0 | 9 | 8 |
+
+These counts can overlap. One school over two nights gives little evidence about individual differences. The repetition may reflect Gemma's phrasing, the biographies or shared circumstances. A proposed follow-up is to compare short Blank Slate and Original Twelve runs with reflections on in both, checking specific claims against the speaker's own evidence. Keep raw reflections private.
+
 ## Phase 2.0 · Personal histories
 
 ### Question
@@ -14,7 +57,7 @@ A biography gives no automatic bonuses, social ties, or special actions. The sch
 
 ### First comparison to run
 
-Create three new schools with **Gemma 3 12B**, school seed **70**, games every **28 days**, and **30 days** in Run settings. Stop at dawn on day 31. Record the version of the model and the school's save identifier for each. Keep exported chronicles private if they include whispers.
+Create three new schools with **Gemma 3 12B**, school seed **70**, games every **28 days**, **Observer reflections off** and **30 days** in Run settings. Stop at dawn on day 31. Record the version of the model and the school's save identifier for each. Keep exported chronicles private if they include whispers.
 
 | School | Population | What it helps us examine |
 | --- | --- | --- |

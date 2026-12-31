@@ -1,6 +1,6 @@
 # Working on Ludus
 
-Ludus is an observational experiment in emergent social behavior at a fictional gladiator school in Pompeii around AD 70. The owner chooses the research questions and reviews the results. Explain tradeoffs and test results in plain English. Handle the technical work for them.
+Ludus is an observer-run experiment in tactical adaptation and social behavior at a fictional gladiator school in Pompeii around AD 70. Competition is compulsory. Fighters choose their own motivations. The owner chooses the research questions and reviews the results. Explain tradeoffs and test results in plain English. Handle the technical work for them.
 
 ## Start a session
 
@@ -12,13 +12,17 @@ Ludus is an observational experiment in emergent social behavior at a fictional 
 
 - Discuss significant changes before implementation. If the owner asks for advice or review, stay in discussion until they approve the work. Carry out approved work within scope.
 - Keep the Windows double-click launcher simple. Preserve local operation with Python, Ollama and Gemma 3 12B.
-- Give fighters opportunities to act. Avoid scripts for relationships, emotions or social outcomes. Keep Python responsible for consequences and give Gemma only the acting fighter's allowed perspective.
+- Give fighters opportunities to act. Avoid scripts for relationships, emotions or social outcomes. Keep Python responsible for consequences and give every model acting as a fighter only the acting fighter's allowed perspective.
 - Keep changes small enough to compare behavior across versions. Explain any impact on existing saves, model inputs or experimental comparisons.
+- Ask the owner before every paid GPT test. State the model, data, request and spending caps. Previous permissions have been used. Preserve the shared meter and keep credentials out of code and logs. [Experiment instructions](experiments/README.md) cover free replay, offline rehearsal and private data.
+- Preserve v2.0 as a baseline. [The v3 referee](ROADMAP.md) is a proposal. Get the owner's approval before starting v3 in a separate folder.
 - Keep real schools and exports private. Use disposable schools for tests. Preserve legacy saves and the bundled trial. Back up before any approved migration.
 - Review collaborator work for dependencies and overlapping edits. Get explicit approval before pushing, merging, publishing a release or changing GitHub settings.
 
 ## Verify and hand off
 
 For code changes, run `py -3 -B -m unittest discover -s pompeii -v` from the v2 root on Windows. Use `python3` elsewhere. Check modified JavaScript with `node --check pompeii/app.js` when available. For UI changes, use `py -3 -B pompeii/serve.py --test` on port 8759 with `pompeii/test-data/`. Close only your test instance. Verify privacy, old saves and the Blank Slate control when affected. Distinguish offline checks from live model tests.
+
+For experiment changes, also run `py -3 -B -m unittest discover -s experiments -v`. A source-only copy has no private traces. Use the offline rehearsal there.
 
 After substantive work, refresh [STATUS.md](STATUS.md) with the result, verification, remaining uncertainty, publication state and next decision. Update only the other documents affected by the work. Use the [project index](PROJECT.md) to choose them. Check the final diff and report what changed, what stayed local and how the owner can try it.

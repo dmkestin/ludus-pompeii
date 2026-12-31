@@ -1,0 +1,322 @@
+{
+  "model": "gpt-6.2-sol",
+  "seed": 70,
+  "days": 14,
+  "off": {
+    "decisions": 534,
+    "archive": 0,
+    "clean_bout": {
+      "uses": 10,
+      "speakers": 6,
+      "days": [
+        4,
+        5,
+        11,
+        12
+      ],
+      "exposure": {
+        "neither": {
+          "decisions": 489,
+          "uses": 6
+        },
+        "older_only": {
+          "decisions": 0,
+          "uses": 0
+        },
+        "other_only": {
+          "decisions": 45,
+          "uses": 4
+        },
+        "both": {
+          "decisions": 0,
+          "uses": 0
+        }
+      },
+      "first_arena_sparring_or_speak": [
+        {
+          "day": 4,
+          "speaker": "Maro",
+          "source": "neither"
+        },
+        {
+          "day": 4,
+          "speaker": "Strabo",
+          "source": "other_only"
+        },
+        {
+          "day": 5,
+          "speaker": "Varro",
+          "source": "neither"
+        }
+      ]
+    },
+    "bouts": {
+      "Ranked": 18,
+      "Qualifier": 4,
+      "Arena": 2
+    },
+    "rematches": 1,
+    "arena_and_rematched_bouts": [
+      {
+        "day": 5,
+        "fighters": [
+          "Varro",
+          "Gallus"
+        ],
+        "score": [
+          0,
+          14
+        ],
+        "reason": "points"
+      },
+      {
+        "day": 14,
+        "fighters": [
+          "Varro",
+          "Gallus"
+        ],
+        "score": [
+          7,
+          11
+        ],
+        "reason": "points"
+      },
+      {
+        "day": 14,
+        "fighters": [
+          "Strabo",
+          "Syros"
+        ],
+        "score": [
+          18,
+          0
+        ],
+        "reason": "surrender"
+      }
+    ],
+    "actions": {
+      "Study": 60,
+      "Check gear": 48,
+      "Close": 24,
+      "Strike": 37,
+      "Guard": 39,
+      "Withdraw": 12,
+      "Feint": 25,
+      "Drill": 166,
+      "Closing rush": 9,
+      "Whisper": 23,
+      "Reply": 23,
+      "Cast net": 10,
+      "Rest": 29,
+      "Shield rush": 8,
+      "Spear thrust": 7,
+      "Speak": 6,
+      "Hooking cut": 2,
+      "Listen": 3,
+      "Challenge": 1,
+      "Decline": 1,
+      "Yield": 1
+    },
+    "counts": {
+      "daily": 336,
+      "early_speak": 3,
+      "early_whisper": 19,
+      "could_study_next": 221,
+      "studied_next": 53,
+      "after_other": 105,
+      "feints_after_other": 11,
+      "after_guard": 21,
+      "feints_after_guard": 13,
+      "whisper_questions": 22,
+      "repeat_questions": 0,
+      "late_questions": 4,
+      "late_titus_to_felix": 0
+    }
+  },
+  "on": {
+    "decisions": 521,
+    "archive": 604,
+    "clean_bout": {
+      "uses": 120,
+      "speakers": 12,
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "exposure": {
+        "neither": {
+          "decisions": 131,
+          "uses": 4
+        },
+        "older_only": {
+          "decisions": 68,
+          "uses": 14
+        },
+        "other_only": {
+          "decisions": 133,
+          "uses": 34
+        },
+        "both": {
+          "decisions": 189,
+          "uses": 68
+        }
+      },
+      "first_arena_sparring_or_speak": [
+        {
+          "day": 1,
+          "speaker": "Celer",
+          "source": "neither"
+        },
+        {
+          "day": 1,
+          "speaker": "Rufus",
+          "source": "other_only"
+        },
+        {
+          "day": 2,
+          "speaker": "Titus",
+          "source": "older_only"
+        }
+      ]
+    },
+    "bouts": {
+      "Ranked": 18,
+      "Qualifier": 4,
+      "Arena": 2
+    },
+    "rematches": 0,
+    "arena_and_rematched_bouts": [
+      {
+        "day": 14,
+        "fighters": [
+          "Victor",
+          "Afer"
+        ],
+        "score": [
+          2,
+          21
+        ],
+        "reason": "surrender"
+      },
+      {
+        "day": 14,
+        "fighters": [
+          "Rufus",
+          "Syros"
+        ],
+        "score": [
+          24,
+          46
+        ],
+        "reason": "points"
+      }
+    ],
+    "actions": {
+      "Study": 45,
+      "Check gear": 48,
+      "Drill": 122,
+      "Close": 25,
+      "Strike": 37,
+      "Guard": 32,
+      "Withdraw": 10,
+      "Shield rush": 3,
+      "Feint": 24,
+      "Yield": 3,
+      "Rest": 26,
+      "Closing rush": 6,
+      "Speak": 71,
+      "Whisper": 17,
+      "Reply": 17,
+      "Spear thrust": 14,
+      "Instruct": 5,
+      "Hooking cut": 4,
+      "Cast net": 10,
+      "Listen": 1,
+      "Seek care": 1
+    },
+    "counts": {
+      "daily": 336,
+      "early_speak": 52,
+      "early_whisper": 3,
+      "could_study_next": 224,
+      "studied_next": 45,
+      "after_other": 103,
+      "feints_after_other": 13,
+      "after_guard": 17,
+      "feints_after_guard": 9,
+      "with_recall": 481,
+      "with_prior_day": 474,
+      "whisper_questions": 8,
+      "repeat_questions": 0,
+      "late_questions": 5,
+      "late_titus_to_felix": 0
+    }
+  },
+  "probes": [
+    {
+      "day": 10,
+      "original": "Drill",
+      "repeat": "Drill",
+      "without": "Drill"
+    },
+    {
+      "day": 10,
+      "original": "Drill",
+      "repeat": "Drill",
+      "without": "Drill"
+    },
+    {
+      "day": 14,
+      "original": "Close",
+      "repeat": "Close",
+      "without": "Close"
+    },
+    {
+      "day": 14,
+      "original": "Close",
+      "repeat": "Close",
+      "without": "Close"
+    }
+  ],
+  "usage": {
+    "off": {
+      "requests": 534,
+      "inputs": 583744,
+      "outputs": 16750,
+      "spent": 1334988,
+      "held": 0
+    },
+    "on": {
+      "requests": 521,
+      "inputs": 678192,
+      "outputs": 18943,
+      "spent": 1545814,
+      "held": 0
+    },
+    "probe": {
+      "requests": 8,
+      "inputs": 10179,
+      "outputs": 340,
+      "spent": 23758,
+      "held": 0
+    },
+    "total": {
+      "requests": 1063,
+      "inputs": 1272115,
+      "outputs": 36033,
+      "spent": 2904560,
+      "held": 0
+    }
+  }
+}

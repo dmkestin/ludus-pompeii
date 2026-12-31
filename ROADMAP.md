@@ -1,29 +1,23 @@
-# Ludus · Roadmap
+# Ludus · Next decision after v2.0
 
-The owner chooses the next phase after reviewing the evidence. The numbers below are planning labels. Only v1.0 is a published release at this handoff.
+The [memory comparison](experiments/2026-12-31-memory.md) closes the first v2 cycle. Preserve v2.0 as the reference for later comparisons. No v3 implementation, publication or new paid run is authorized.
 
-## Current phase · 2.0 Personal histories
+## Proposed v3 question
 
-The local version supports fixed biographies, generated casts and a Blank Slate control. Before adding more memory, the proposed [first comparison](docs/research-journal.md) asks whether unsolicited personal disclosures or repeated choices differ between schools. Record surprising results and null results alike.
+What can fighters invent when the list of legal moves leaves out something they want to try? Watch whether an improvised action changes a later tactical or social choice. Keep the existing competition, separate perspectives and self-chosen motivations.
 
-**Decision to make next**
+**Suggested first experiment** — allow one optional free-form attempt during practice. For example, a fighter might try to draw a guard by briefly lowering his shield. Compare the same setup with ordinary v2 actions. Record how often an attempt duplicates an existing move, needs clarification or cannot be resolved safely.
 
-Would the owner like to observe the current cast first, or discuss the design of the next experiment? A short inspection of a few turns can help choose what to measure before committing to longer runs.
+1. The fighter states an attempt. It cannot declare success or decide how anyone else feels or responds.
+2. Python first checks the actor, timing and permitted scope. Ordinary moves retain their existing rules. If needed, a separate referee request could interpret a novel attempt using a small set of public facts and allowed effects. Withhold private motives, whispers, hidden moves and future outcomes.
+3. The referee proposes a bounded interpretation. Python validates it, handles consent and simultaneous choices, applies costs and seeded rolls, records witnesses and saves the result. An invalid or unsupported proposal cannot change the world. Decide on a clear fallback before implementation.
+4. Test with offline fixtures first. Include impossible demands, conflicting simultaneous attempts, privacy and restarting mid-round. Measure the extra requests separately. Any paid test needs new permission.
 
-## Proposed sequence
+If approved, create a separate v3 branch and folder from the complete v2 checkpoint. Give it its own launcher, port, save and test directories. Decide how to account for shared spending before enabling cloud use. Keep v1 and v2 runnable. Start with disposable schools.
 
-| Phase | Question | A useful check before moving on |
-| --- | --- | --- |
-| 2.1 · Long-term memory | Can a fighter retain experiences beyond the last six events? | Trace a recalled fact to a dated event available to that fighter. Test that a bystander cannot recall a whisper. |
-| 2.2 · Selective recall | Which experiences return when people meet again? | Record what was recalled and compare recent, older and unrelated events. Check whether selection favors a particular outcome. |
-| 2.3 · Observation | Can we distinguish preference from opportunity? | Count eligible encounters as well as choices. Keep observer statistics out of fighter instructions. |
-| 2.4 · Movement | Do people seek out or avoid particular companions? | Separate voluntary movement from scheduled room assignments. |
-| 2.5 · Social interaction | What new choices allow cooperation or conflict to develop? | Introduce one action at a time and check consent, cost and who witnessed it. |
-| 2.6 · Population continuity | What happens when newcomers meet veterans? | Preserve departed fighters' identities, histories and records when adding recruits. |
-| 2.7 · Historical environment | Which outside events and routines enrich daily life? | Document the evidence and vary one pressure at a time. |
+## Other questions to retain
 
-## Ongoing care
-
-Keep personal saves recoverable. A future backup routine should include a tested restore into a separate folder. Track performance during long runs and interruptions. Review collaborator proposals against the current experiment before integrating them.
-
-See [current status](STATUS.md) for work in progress and [design decisions](DECISIONS.md) for the design principles.
+- Compare repeated matchups across seeds. Count legal opportunities, range, score, fatigue and public bouts available before each move.
+- Test whether frequent phrases persist when the selection notice is held fixed and older quotations are withheld. Check for a change in conduct as well as words.
+- The [journal](docs/research-journal.md) retains the Classic biography, Blank Slate and reflection comparisons. Voluntary movement, new social actions, historical pressures and long-term recruitment are separate proposals. Change one condition at a time.
+- Before changing save formats, test restoration on a private copy. Recheck launcher and provider proposals against the current branch before integrating them.

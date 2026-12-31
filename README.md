@@ -6,6 +6,8 @@ Twelve gladiators live together, train together and compete for arena appearance
 
 This is the local v2.0 checkpoint. Keep it in its own folder on port 8758. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) uses a separate folder and port 8756. Both can use the same Ollama installation.
 
+**What did the fighters remember?** Read the [14-day Sol comparison](experiments/2026-12-31-memory.md) or [replay it offline](experiments/README.md).
+
 ## Watch a competitive cycle
 
 Open **Start Pompeii.cmd → Schools → New school → Hybrid**. Choose Gemma for local AI or Rules only for a quick random demonstration. Set **Run settings** to 14 days for one cycle. Open **Games** for standings, upcoming bouts and results. Expand a result to compare both fighters’ moves. Click a portrait to read the latest private priority.
