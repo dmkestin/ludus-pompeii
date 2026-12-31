@@ -3,6 +3,8 @@ from datetime import date, timedelta
 import http.client
 import json
 import random
+import hybrid
+import memories
 
 from histories import GENERATED, ORIGINAL, NAMES, roster
 KITS = {
@@ -40,7 +42,11 @@ def today(s):
     d = date(70,4,1) + timedelta(days=s["day"]-1)
     return f"{d.day} {d:%B} · AD {d.year}"
 
-def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None):
+def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None, rules="Classic", persistent=False):
+    if rules not in ("Classic", "Hybrid"):
+        raise ValueError("Unknown competition rules.")
+    if type(persistent) is not bool or (persistent and rules!="Hybrid"):
+        raise ValueError("Persistent memory requires a Hybrid school.")
     if population == GENERATED and roster_seed is None:
         roster_seed = seed
     s=dict(seed=seed,mode=mode,interval=interval,day=1,phase=0,turn=0,
@@ -57,17 +63,24 @@ def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None):
             s["people"][-1]["history"] = history
     rng=random.Random(seed)
     event(s,"School","Lucius opens the school. Twelve gladiators take their places in the converted portico.")
-    announce(s,rng)
+    if rules=="Hybrid":
+        if persistent:
+            s.update(persistent=True,memories=[])
+        hybrid.setup(s)
+    else:
+        announce(s,rng)
     begin(s,rng)
     return s
 
-def event(s,kind,text,who=(),audience=None,action="",quote="",private=False):
+def event(s,kind,text,who=(),audience=None,action="",quote="",private=False,*,memory_kind=None):
     s["seq"]+=1
     e=dict(id=s["seq"],day=s["day"],time=SCHEDULE[s["phase"]][0],kind=kind,text=text,
            who=list(who),action=action,quote=quote,private=private)
     s["events"].append(e)
     # The observer sees all events. Each fighter receives only witnessed ones.
     seen = [p["id"] for p in living(s)] if audience is None else audience
+    if s.get("persistent"):
+        memories.remember(s,e,seen,memory_kind)
     for i in set(seen):
         p=s["people"][i]
         p["memory"]=(p["memory"]+[e])[-24:]
@@ -97,6 +110,8 @@ def announce(s,rng):
     event(s,"Games",f"Lucius posts the bill for day {s['games']}. {a['name']}, {a['style']}, will face {b['name']}, {b['style']}.",s["pair"])
 
 def begin(s,rng):
+    if s.get("rules")=="Hybrid":
+        return hybrid.begin(s,rng)
     ph=s["phase"]
     hour,label,n,rooms=SCHEDULE[ph]
     folks=living(s)
@@ -157,6 +172,8 @@ def next_actor(s):
     return None
 
 def choice_set(s):
+    if s.get("rules")=="Hybrid":
+        return hybrid.choices(s)
     i=next_actor(s)
     p=s["people"][i]
     d=s["duel"]
@@ -199,6 +216,8 @@ def school_names(s):
 
 
 def brief(s):
+    if s.get("rules")=="Hybrid":
+        return hybrid.brief(s)
     names = school_names(s)
     i=next_actor(s)
     p=s["people"][i]
@@ -264,12 +283,26 @@ def brief(s):
         context["private_history_at_entry"] = p["history"]
     return role,context,actions,peers
 
-def infer(s):
+def infer(s,ask=None):
     role,context,actions,peers=brief(s)
     cast=school_names(s)
     names=[cast[i] for i in peers] or ["None"]
     fields={"words":{"type":"string"},"target":{"type":"string","enum":names},
             "action":{"type":"string","enum":actions}}
+    if s.get("rules")=="Hybrid" and hybrid.morning_choice(s):
+        fields["priority"]={"type":"string"}
+    obj=(ask or ask_gemma)(role,context,fields)
+    if obj["target"] not in names or obj["action"] not in actions:
+        raise RuntimeError("Gemma returned an incomplete choice. Press Run to retry this turn.")
+    move=obj["action"], cast.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
+    if "priority" in fields:
+        if not isinstance(obj.get("priority"),str):
+            raise RuntimeError("Missing personal priority. Retry the decision.")
+        return (*move," ".join(obj["priority"].split())[:140])
+    return move
+
+def ask_gemma(role,context,fields,kind="choice"):
+    """One local request. No message history is carried between requests."""
     payload={"model":MODEL,"stream":False,"format":{"type":"object","properties":fields,
              "required":list(fields),"additionalProperties":False},
              "messages":[{"role":"system","content":role},{"role":"user","content":json.dumps(context,ensure_ascii=False)}],
@@ -283,12 +316,11 @@ def infer(s):
         if r.status!=200:
             raise RuntimeError(f"Ollama returned {r.status}. Check Ollama and press Run to retry.")
         obj=json.loads(json.loads(r.read(65536))["message"]["content"])
-        if (set(obj)!=set(fields) or obj["target"] not in names or obj["action"] not in actions
-                or not isinstance(obj["words"],str)):
+        if not isinstance(obj,dict) or set(obj)!=set(fields) or not isinstance(obj["words"],str):
             raise ValueError()
-        return obj["action"], cast.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
+        return obj
     except (KeyError,ValueError,TypeError,RecursionError) as exc:
-        raise RuntimeError("Gemma returned an incomplete choice. Press Run to retry this turn.") from exc
+        raise RuntimeError(f"Gemma returned an incomplete {kind}. Press Run to retry this turn.") from exc
     except (http.client.HTTPException,OSError) as exc:
         raise RuntimeError("No reply from Ollama. Open Ollama from Start, then press Run to retry.") from exc
     finally:
@@ -513,13 +545,26 @@ def advance(s,decision=None):
         if decision is None:
             if s["mode"]==MODEL:
                 decision=infer(s)
-            else:
+            elif s["mode"]=="Rules":
                 decision=(rng.choice(actions),rng.choice(peers) if peers else None,"")
-        action,target,words=decision
+            else:
+                raise ValueError("This school requires its configured decision maker.")
+        action,target,words,*extra=decision
         if (action not in actions or target not in (peers or [None]) or not isinstance(words,str)):
             raise ValueError("Illegal decision")
         p=s["people"][i]
-        if s["duel"]:
+        if extra and (s.get("rules")!="Hybrid" or not hybrid.morning_choice(s)
+                      or len(extra)!=1 or not isinstance(extra[0],str)):
+            raise ValueError("Illegal priority update")
+        if s.get("persistent"):
+            p["last_recall"]=dict(day=s["day"],time=SCHEDULE[s["phase"]][0],items=memories.retrieve(s,p))
+            if extra:
+                memories.priority(s,p,extra[0],SCHEDULE[s["phase"]][0])
+        if extra:
+            p["priority"]=extra[0]
+        if s.get("rules")=="Hybrid":
+            hybrid.move(s,p,action,target,words,rng)
+        elif s["duel"]:
             arena_move(s,p,action,target,words,rng)
         else:
             school_move(s,p,action,target,words,rng)

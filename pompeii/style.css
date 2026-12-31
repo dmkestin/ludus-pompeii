@@ -115,6 +115,11 @@ small,.muted{font-size:13px;color:var(--mute);font-weight:400}
 .meter.gold i{background:#bf8d45}
 .entry{display:grid;grid-template-columns:62px 36px minmax(0,1fr);align-items:start;gap:12px;padding:15px 20px;border-bottom:1px solid #e8e2d5;width:100%;text-align:left;font-weight:400;font-size:14px;line-height:1.45}
 .entry:last-child{border-bottom:0}
+.nightLink{padding:12px 19px;background:#f6efdf;width:100%;text-align:left}
+.nightNav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nightNav label{margin:0}
+.nightNav #nightDay{display:inline;width:76px;margin:0}
+.entry.reflection{grid-template-columns:36px minmax(0,1fr)}
 .entry time{font-size:13px;color:#776c5a;font-variant-numeric:tabular-nums}
 .entry time small{display:block;font-size:11px}
 .entry .portrait,.medal{--size:35px}
@@ -163,6 +168,9 @@ dialog label{display:block;margin:12px 0}
 dialog label>input[type=number],dialog label>select{display:block;width:100%;margin-top:4px}
 input[type=checkbox]{accent-color:var(--wine)}
 .notice{background:#f1e7d3;padding:12px 14px;border-radius:5px;margin:12px 0;font-size:14px}
+#cloudMeter{display:flex;flex-wrap:wrap;gap:5px 20px;justify-content:space-between;background:#f7edd9;color:#60432c;border:1px solid #cfb88e;padding:11px 16px;border-radius:7px;margin-bottom:15px;font-size:14px;font-variant-numeric:tabular-nums}
+.cloudActions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+#approval [role=alert]{color:var(--wine)}
 #match{position:absolute;top:12px;right:12px;background:#251f1ee8;color:white;border-radius:4px;padding:8px 11px;font-size:13px}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .tablewrap{overflow:auto}
@@ -183,6 +191,18 @@ input[type=checkbox]{accent-color:var(--wine)}
 #ticker em{display:block;font:italic 16px/1.35 Georgia;color:#f1cc92;overflow-wrap:anywhere}
 #ticker .medal{flex:none}
 #ticker:hover{border-color:#ffe5a3}
+.cycleNote{margin-top:12px;font-size:13px;text-align:center;color:#6b5744}
+.ladder th,.ladder td{white-space:nowrap}
+.ladder td:first-child{color:var(--wine);font:21px var(--serif)}
+.ladder .cap{font-size:10px;margin-left:5px}
+.formMark{display:inline-grid;place-items:center;background:#70634f;color:white;font-size:11px;font-weight:600;border-radius:4px;width:20px;height:21px;margin-right:3px}
+.formMark.W{background:var(--green)}.formMark.L{background:var(--wine)}
+.bouts summary{cursor:pointer;color:var(--wine);font-weight:600;padding:12px 0}
+.bouts details,.roundRow{border-top:1px solid var(--edge)}
+.bouts summary small{display:inline-block;min-width:133px}
+.roundRow{display:grid;grid-template-columns:minmax(50px,1fr) 1.3fr 1.8fr;padding:9px 0;align-items:center;gap:8px;font-size:14px}
+.roundRow span{overflow-wrap:anywhere}
+@media(max-width:620px){.roundRow{font-size:13px}.ladder td,.ladder th{padding:8px}.ladder .portrait{display:none}.ladder td small{display:block}.bouts summary small{display:block}}
 .map:has(#ticker:not([hidden])) .mapbar{bottom:auto;top:10px;left:10px}
 @media(max-width:1100px){#ticker{padding:6px 10px;gap:7px}#ticker strong,#ticker em{font-size:13px}#ticker .portrait{--size:35px}}
 @media(max-width:850px){.map:has(#ticker:not([hidden])) .mapbar{bottom:6px;top:auto;left:6px}#ticker{position:static;width:100%;border:0;border-radius:0;min-height:65px}#ticker strong{font-size:14px}#ticker em{font-size:15px}.map:has(#ticker:not([hidden])) .mapbar,.map:has(#ticker:not([hidden])) .expand{position:static;min-height:33px;border-radius:0;background:#252b23}.map:has(#ticker:not([hidden])) .mapbar{max-width:none;padding:5px 12px}.map:has(#ticker:not([hidden])) .expand{float:right;margin-top:-33px}.map.large:has(#ticker:not([hidden])) .expand{position:absolute;right:8px;top:9px;bottom:auto;margin:0}.map.large:has(#ticker:not([hidden])) .mapbar{display:none}.map.large{display:flex;justify-content:center;flex-direction:column}}

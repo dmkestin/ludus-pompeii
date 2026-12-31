@@ -1,0 +1,2 @@
+# Preserve Windows line endings for the double-click launchers on every checkout.
+*.cmd text eol=crlf

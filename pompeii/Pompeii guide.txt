@@ -1,4 +1,4 @@
-LUDUS v2 DEVELOPMENT    |    POMPEII, AD 70
+LUDUS v2.0    |    POMPEII, AD 70
 
 FIRST VISIT
 
@@ -10,7 +10,7 @@ click Create school. For a recorded Gemma run, see First live trial below.
 Press Run to start the clock. The school pauses after seven simulated days by
 default. Use the sliders button for shorter or longer runs. Pause lets the
 pending decision finish. Step advances one choice or clock transition.
-At Max, the only substantial delay is Gemma's response time. The first call
+At Max, the main delay is the model's response time. The first call
 can take a minute. Press Run again if you have to restart Ollama.
 
 To see an example immediately, open Schools, then First live trial. It opens
@@ -27,10 +27,38 @@ controls events separately. Blank Slate keeps the original names without
 biographies. Earlier saves, including the trial, continue as Blank Slate.
 
 Select a portrait and expand Personal history. Each biography describes
-the fighter upon arrival. Gemma sees only his own history when he acts.
+the fighter upon arrival. The model sees only his own history when he acts.
 If he mentions something aloud, the usual rules about who heard it apply.
 Rules only ignores biographies. All three choices use the same portraits
 and starting attributes. See docs/research-journal.md for the experiment.
+
+OBSERVER REFLECTIONS
+
+For a new AI school, check Observer reflections to ask each active
+fighter once at lights out. Leave it off for the original comparison.
+The extra calls take time. Step collects one reply at a time. Pause lets
+the pending request finish. Run retries an interrupted request.
+
+Open Records > Observer reflections. Pick a day or use Earlier and Later.
+Silent means the reply was empty. These accounts can contain mistakes.
+They are never shown to fighters, even the one who generated them.
+Separate nightly files in the school folder can sync with OneDrive.
+
+OPTIONAL OPENAI SCHOOLS ON WINDOWS
+
+See README.md for setup and billing links. Double-click Set up OpenAI.cmd
+to save a project key in Windows Credential Manager. Paste it only into
+that hidden prompt. Start Pompeii.cmd works as before without a key.
+
+Choose a paid model in New school. Run and Step ask for confirmation.
+The acting fighter's information can include a biography and whispers.
+OpenAI processes those prompts and any optional nightly reflections.
+Check the estimate and shared total limit before approving. Try Step
+first. Creating or opening a school makes no paid request.
+
+The limit covers cloud schools in this folder. Uncertain charges remain
+reserved. Check the actual OpenAI bill before raising the limit.
+Keep cloud-usage.json with your private saves when making a backup.
 
 SAVING
 
@@ -47,14 +75,50 @@ To run unattended choose the number of days, check the unattended box and
 press Apply before Run. Keep the PC awake and the console open. Otherwise,
 a missing browser connection pauses the clock after about 100 seconds.
 Chrome can throttle inactive tabs. Use the unattended option for long runs.
-The Chronicle exports the full observer record, including private exchanges.
+The Chronicle export includes whispers and excludes observer reflections.
 
-THE EXPERIMENT
+HYBRID COMPETITION
+
+Persistent memory starts checked for new Hybrid schools. Click a portrait
+to inspect the last recall, then Explore memory archive to search by name,
+phrase or category. Reopen for an updated snapshot. Older whispers and
+priorities can be recalled in cloud decisions. The app saves each completed
+day's memory file with the school. Back up the whole folder. Existing schools
+keep their memory setting. Nighttime reflections remain observer-only.
+
+For a Hybrid cloud Run, check Run independent decisions in parallel in
+the confirmation window. Both opponents can decide at once and up to four
+nighttime reflections can run together. Pause finishes the current group.
+After an error, review the meter before resuming. Saved replies are retained.
+Step makes at most one request. Local Gemma continues one choice at a time.
+
+New schools default to Hybrid. Choose Games to see the standings, schedule
+and results. Open a result for paired moves. Run for 14 days to see a cycle.
+Fighters have two regular turns a day plus replies and bouts. Meals are
+provided. Each fighter can write, revise or clear a short private priority
+at his first regular turn. Only its author gets it back. The observer sees
+it in the profile. Paid schools send it to OpenAI on that fighter's turns.
+Nighttime reflections remain separate. The export omits the priority field.
+
+Each fighter has three scheduled ranked bouts over days 1–9. One extra
+challenge may be accepted each evening then. Ratings reward upsets. Day 10
+selects eight by rating and equipment compatibility. In each pair of
+qualifiers on days 11 and 12, the winners meet on day 14. A tie advances
+the higher seed. Day 13 is for preparation. Four arena wins earn release.
+Vacancies are filled next cycle. Recruits use new identities and reuse art.
+
+Both moves stay hidden until the round resolves. Practice lasts up to
+three rounds, qualifiers five and arena bouts seven. Guard restores energy.
+Feint can beat Guard. Spears and nets favor distance. Only arena fights
+risk death. Everyone watches. Fighters can recall up to four public bouts
+involving a current opponent or a fighter they study, dating from arrival.
+
+CLASSIC RULES AND EARLIER SAVES
 
 Twelve fictional gladiators start with identical health, skill, bread and
 energy. Their classes and equipment differ. They have no scripted friendships,
 loyalties, rivalries or personality labels. The six staff roles and the crowd
-use explicit rules. Gemma plays each gladiator in turn, choosing from legal
+use explicit rules. The model plays each fighter in turn, choosing from legal
 actions. Python manages location, eligibility, resources, injury and outcomes.
 The school uses a common routine with one featured choice per active fighter
 per day, plus replies, practice offers and public fights. Room assignments
@@ -87,7 +151,8 @@ COMPARE RUNS
 
 For an experiment, create another school with seed 70 and choose Rules only.
 This baseline picks random legal moves and has no generated dialogue.
-Compare reciprocal gifts, accepted practices, withdrawals and survival.
+Compare changes in tactics across repeated bouts in Hybrid. Choose Classic
+and Blank Slate for the original control and ration comparisons.
 Repeat with multiple seeds. The seed controls Python's random draws. AI choices
 can change the order of subsequent draws. Similar decisions may reflect shared
 model biases, incentives or phrasing. Behavior is not evidence of feelings.
@@ -111,10 +176,11 @@ https://pressbooks.bccampus.ca/spectaclesintheromanworldsourcebook/chapter/marke
 
 TECHNICAL NOTES
 
-Python 3.11+ standard library. No pip packages or cloud API. Local Gemma uses
+Python 3.11+ standard library. No pip packages required. Local Gemma uses
 Ollama at 127.0.0.1:11434. On another PC, install Ollama and run
 ollama pull gemma3:12b
 Run py -B -m unittest -v inside the pompeii folder for offline tests.
 The server accepts browser commands from its own local origin only.
-The app sends game text to local Ollama. It does not execute generated text.
+Only confirmed cloud turns send game text to api.openai.com.
+The app does not execute generated text.
 
