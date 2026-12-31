@@ -4,6 +4,7 @@ import http.client
 import json
 import random
 import hybrid
+import referee
 import memories
 
 from histories import GENERATED, ORIGINAL, NAMES, roster
@@ -42,16 +43,20 @@ def today(s):
     d = date(70,4,1) + timedelta(days=s["day"]-1)
     return f"{d.day} {d:%B} · AD {d.year}"
 
-def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None, rules="Classic", persistent=False):
+def fresh(seed, mode=MODEL, interval=28, population=ORIGINAL, roster_seed=None, rules="Classic", persistent=False, referee_enabled=False):
     if rules not in ("Classic", "Hybrid"):
         raise ValueError("Unknown competition rules.")
     if type(persistent) is not bool or (persistent and rules!="Hybrid"):
         raise ValueError("Persistent memory requires a Hybrid school.")
     if population == GENERATED and roster_seed is None:
         roster_seed = seed
+    if type(referee_enabled) is not bool or (referee_enabled and (rules!="Hybrid" or mode=="Rules")):
+        raise ValueError("The practice referee requires a Hybrid language model school.")
     s=dict(seed=seed,mode=mode,interval=interval,day=1,phase=0,turn=0,
            events=[],people=[],ties={},pair=[],queue=[],duel=None,results=[],games=3,
            closed="",seq=0,calls=0,answers=0,dayStart=0)
+    if referee_enabled:
+        s.update(referee=True,referee_calls=0)
     s["population"] = population
     if population == GENERATED:
         s["roster_seed"] = roster_seed
@@ -291,10 +296,16 @@ def infer(s,ask=None):
             "action":{"type":"string","enum":actions}}
     if s.get("rules")=="Hybrid" and hybrid.morning_choice(s):
         fields["priority"]={"type":"string"}
+    if referee.eligible(s,next_actor(s)):
+        fields["attempt"]={"type":"string"}
     obj=(ask or ask_gemma)(role,context,fields)
     if obj["target"] not in names or obj["action"] not in actions:
         raise RuntimeError("Gemma returned an incomplete choice. Press Run to retry this turn.")
     move=obj["action"], cast.index(obj["target"]) if peers else None, " ".join(obj["words"].split())[:160]
+    if "attempt" in fields:
+        if not isinstance(obj.get("attempt"),str):
+            raise RuntimeError("Missing practice attempt field. Retry the decision.")
+        return (*move,obj["attempt"].strip())
     if "priority" in fields:
         if not isinstance(obj.get("priority"),str):
             raise RuntimeError("Missing personal priority. Retry the decision.")
@@ -316,7 +327,7 @@ def ask_gemma(role,context,fields,kind="choice"):
         if r.status!=200:
             raise RuntimeError(f"Ollama returned {r.status}. Check Ollama and press Run to retry.")
         obj=json.loads(json.loads(r.read(65536))["message"]["content"])
-        if not isinstance(obj,dict) or set(obj)!=set(fields) or not isinstance(obj["words"],str):
+        if not isinstance(obj,dict) or set(obj)!=set(fields) or any(not isinstance(obj[k],str) or ("enum" in spec and obj[k] not in spec["enum"]) for k,spec in fields.items()):
             raise ValueError()
         return obj
     except (KeyError,ValueError,TypeError,RecursionError) as exc:
@@ -536,11 +547,18 @@ def arena_move(s,p,action,target,words,rng):
 
 def advance(s,decision=None):
     """Call on a working copy. A failed decision cannot advance the clock."""
-    rng=random.Random(s["seed"]*1000003+s["turn"]+45)
+    reviewing=referee.pending(s)
+    rng=random.Random(s["seed"]*1000003+s["turn"]-int(reviewing)+45)
     i=next_actor(s)
     if s["closed"]:
         raise RuntimeError(s["closed"])
-    if i is not None:
+    if reviewing:
+        if decision is None and s["mode"]==MODEL:
+            decision=referee.ask_one(s,ask_gemma,KITS)
+        if not referee.record(s,decision):
+            return s
+        hybrid.resolve(s,s["duel"]["review"]["pair"],rng)
+    elif i is not None:
         actions,peers=choice_set(s)
         if decision is None:
             if s["mode"]==MODEL:
@@ -553,6 +571,13 @@ def advance(s,decision=None):
         if (action not in actions or target not in (peers or [None]) or not isinstance(words,str)):
             raise ValueError("Illegal decision")
         p=s["people"][i]
+        attempt=""
+        if extra and s["duel"]:
+            if not referee.eligible(s,i) or len(extra)!=1 or not isinstance(extra[0],str):
+                raise ValueError("Illegal practice attempt")
+            attempt=extra.pop().strip()
+            if len(attempt)>120 or not attempt.isprintable():
+                attempt="[invalid description]"
         if extra and (s.get("rules")!="Hybrid" or not hybrid.morning_choice(s)
                       or len(extra)!=1 or not isinstance(extra[0],str)):
             raise ValueError("Illegal priority update")
@@ -563,13 +588,14 @@ def advance(s,decision=None):
         if extra:
             p["priority"]=extra[0]
         if s.get("rules")=="Hybrid":
-            hybrid.move(s,p,action,target,words,rng)
+            hybrid.move(s,p,action,target,words,rng,attempt)
         elif s["duel"]:
             arena_move(s,p,action,target,words,rng)
         else:
             school_move(s,p,action,target,words,rng)
         s["calls"]+=1
-    s["turn"]+=1
+    if not reviewing:
+        s["turn"]+=1
     if not s["queue"] and not s["duel"] and not s["closed"]:
         if s["phase"]==7:
             s["day"]+=1

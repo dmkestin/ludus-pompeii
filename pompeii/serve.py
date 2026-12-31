@@ -14,12 +14,13 @@ import time
 import webbrowser
 import school as g
 import hybrid
+import referee
 import cloud
 from reflections import read_night, reflect
 from histories import BLANK, ORIGINAL, GENERATED, POPULATIONS
 
 HOME=Path(__file__).resolve().parent
-PORT=8758
+PORT=8760
 URL=f"http://127.0.0.1:{PORT}"
 ASSETS={"index.html":"text/html; charset=utf-8","style.css":"text/css","app.js":"text/javascript",
         "school.png":"image/png","portraits.png":"image/png"}
@@ -76,7 +77,7 @@ class Clock:
             self.s=self.load(self.key)
             self.night=read_night(folder/self.key,self.s["day"]) if self.s.get("reflections") else []
         else:
-            self.create(70,g.MODEL,14,rules="Hybrid",persistent=True)
+            self.create(70,g.MODEL,14,rules="Hybrid",persistent=True,referee_enabled=True)
 
     def files(self):
         return {p.name:p for p in self.folder.glob("School-*") if p.is_dir() and (p/"state.json").is_file()}
@@ -100,13 +101,13 @@ class Clock:
         self.end=0
         self.error=""
 
-    def create(self,seed,mode,interval,population=ORIGINAL,roster_seed=None,reflections=False,rules="Classic",persistent=False):
+    def create(self,seed,mode,interval,population=ORIGINAL,roster_seed=None,reflections=False,rules="Classic",persistent=False,referee_enabled=False):
         if mode not in [g.MODEL,"Rules",*cloud.MODELS]:
             raise ValueError("Unknown decision maker.")
         if type(reflections) is not bool or (reflections and mode=="Rules"):
             raise ValueError("Observer reflections require a language model.")
         key=time.strftime("School-%Y%m%d-%H%M%S-")+secrets.token_hex(2)
-        s=g.fresh(seed,mode,interval,population,roster_seed,rules,persistent)
+        s=g.fresh(seed,mode,interval,population,roster_seed,rules,persistent,referee_enabled)
         if reflections:
             s["reflections"]=True
         (self.folder/key).mkdir()
@@ -145,7 +146,8 @@ class Clock:
         if s.get("rules")=="Hybrid":
             s["ranking"]=[p["id"] for p in hybrid.standings(s)]
             if s["duel"]:
-                s["duel"]={k:v for k,v in s["duel"].items() if k!="sealed"}
+                s["duel"]={k:v for k,v in s["duel"].items() if k not in ("sealed","review")}
+                if referee.pending(self.s): s["duel"]["reviewing"]=True
         s["events"]=(getattr(self,"tail",[])+s["events"])[-55:]
         return dict(self.info(),state=s)
 
@@ -189,7 +191,8 @@ class Clock:
                 if population==GENERATED and roster_seed is None:
                     roster_seed=secrets.randbelow(10_000_000)
                 self.create(int(body["seed"])%10000000,mode,interval,population,roster_seed,
-                            body.get("reflections",False),body.get("rules","Classic"),body.get("persistent",False))
+                            body.get("reflections",False),body.get("rules","Classic"),body.get("persistent",False),
+                            body.get("referee",False))
             else:
                 key=body["key"]
                 self.setkey(key,self.load(key))
@@ -229,7 +232,7 @@ class Clock:
         s=copy.deepcopy(self.s,{id(archive):archive[:]})
         if actor is not None:
             duel=s["duel"]
-            if actor not in duel["ids"] or (duel["sealed"] is not None and actor!=duel["actor"]):
+            if referee.pending(s) or actor not in duel["ids"] or (duel["sealed"] is not None and actor!=duel["actor"]):
                 raise ValueError("Unexpected fighter for this round.")
             duel["actor"]=actor
         g.advance(s,choice)
@@ -256,7 +259,7 @@ class Clock:
     def parallel_group(self):
         if not (self.parallel and self.running): return []
         d=self.s["duel"]
-        if d and d["sealed"] is None:
+        if d and not referee.pending(self.s) and d["sealed"] is None:
             return d["ids"][:]
         return [p["id"] for p in self.night_queue()[:4]]
 
@@ -286,6 +289,14 @@ class Clock:
                     self.revision+=1
         if failure is not None: raise failure
 
+    def decide_one(self):
+        ask=self.cloud_request()
+        if referee.pending(self.s):
+            self.commit(referee.ask_one(self.s,ask or g.ask_gemma,g.KITS))
+        else:
+            choice=g.infer(self.s,ask) if ask and g.next_actor(self.s) is not None else None
+            self.commit(choice)
+
     def loop(self):
         self.tail=[e for e in self.history() if e["day"]<self.s["day"]][-55:]
         while True:
@@ -306,9 +317,7 @@ class Clock:
                     continue
                 if self.observe_one():
                     continue
-                ask=self.cloud_request()
-                choice=g.infer(self.s,ask) if ask and g.next_actor(self.s) is not None else None
-                self.commit(choice)
+                self.decide_one()
             except Exception as ex:
                 with self.lock:
                     self.error=str(ex) or "Turn interrupted. Try again."
@@ -327,7 +336,7 @@ class Clock:
                 s=self.load(k,with_memories=False)
                 out.append({"key":k,"day":s["day"],"seed":s["seed"],"mode":s["mode"],
                             "calls":s["calls"],"interval":s["interval"],"rules":s.get("rules","Classic"),
-                            "reflections":s.get("reflections",False),"persistent":s.get("persistent",False),
+                            "referee":s.get("referee",False),"reflections":s.get("reflections",False),"persistent":s.get("persistent",False),
                             "population":s.get("population",BLANK),"roster_seed":s.get("roster_seed")})
             except (ValueError,OSError,KeyError):
                 continue
@@ -390,6 +399,8 @@ class View(BaseHTTPRequestHandler):
                     population+=" | Hybrid"
                 if s.get("persistent"):
                     population+=" | Persistent memory"
+                if s.get("referee"):
+                    population+=f" | Practice referee | {s['referee_calls']} completed reviews"
                 rows=[f"Pompeii | {clock.key} | {s['mode']} | Seed {s['seed']} | {population}",""]
                 for e in clock.history():
                     quote=' '+names[e.get("speaker",e["who"][0])]+': “'+e['quote']+'”' if e['quote'] else ''
@@ -418,7 +429,7 @@ class View(BaseHTTPRequestHandler):
 
 if __name__=="__main__":
     if "--test" in sys.argv:
-        PORT=8759
+        PORT=8761
         URL=f"http://127.0.0.1:{PORT}"
     try:
         server=SchoolServer(("127.0.0.1",PORT),View)
@@ -434,7 +445,7 @@ if __name__=="__main__":
         raise SystemExit(0)
     clock=Clock(HOME/("test-data" if "--test" in sys.argv else "saves"))
     threading.Thread(target=clock.loop,daemon=True).start()
-    print("Ludus v2.0 | Pompeii, AD 70\nOpen",URL,"\nKeep this window open while watching. Close it to stop.\nEach completed choice is saved.",flush=True)
+    print("Ludus v3.0 | Pompeii, AD 70\nOpen",URL,"\nKeep this window open while watching. Close it to stop.\nEach completed choice is saved.",flush=True)
     if "--quiet" not in sys.argv: webbrowser.open(URL)
     try: server.serve_forever()
     except KeyboardInterrupt: pass

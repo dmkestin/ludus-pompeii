@@ -1,29 +1,28 @@
-# Ludus v2.0 · Start here
+# Ludus v3 · Practice referee prototype
 
-**Local handoff · 31 December 2026.** The application is frozen at `3954aba`. The later handoff commit contains the experiment, findings and project instructions. Use the complete checkpoint for future work. The changes are local on `development-v2`. Nothing was pushed, merged or released. V3 is a [proposal](ROADMAP.md).
+**Local handoff · 31 December 2026.** Work in `ludus-pompeii-v3` on `development-v3`, branched from the complete v2.0 checkpoint `9a88cbe`. Check `git log -1 --oneline` for the current tip. No push, merge or release. The v2 and v1 folders remain separate and runnable.
 
-## First five minutes
+## Start here
 
-1. Read [AGENTS.md](AGENTS.md), [PROJECT.md](PROJECT.md) and [DECISIONS.md](DECISIONS.md). Verify the actual checkout and local changes before editing. The v2 folder is `ludus-pompeii-v2` on port 8758. The adjacent v1 folder is on `main` at `b15f0c0`, port 8756. Leave it alone. A source ZIP has no Git metadata or personal schools.
-2. Double-click [Start Pompeii.cmd](Start%20Pompeii.cmd). Choose **Schools → New school → Hybrid → Persistent memory**. Use Gemma locally or Rules only for a free demonstration. View **Games** and a fighter's **Explore memory archive**. Old schools and the bundled trial retain their rules. No migration.
-3. Read the [14-day findings](experiments/2026-12-31-memory.md). [Replay](experiments/README.md) is offline. Keep the ignored private traces if exact replay matters. Keep school folders, exports, credentials and the shared usage ledger private. Back up the entire saves directory with the app closed. The ledger includes spending by the disposable schools.
+1. Read [AGENTS.md](AGENTS.md), [PROJECT.md](PROJECT.md), [DECISIONS.md](DECISIONS.md) and the [research journal](docs/research-journal.md). The owner wants to observe intelligent competition and unscripted social behavior.
+2. Double-click [Start Pompeii.cmd](Start%20Pompeii.cmd) in **v3**. Use **Schools → New school → Hybrid** with Gemma or a confirmed cloud model. Leave **Practice referee** checked. Open **Games** during a ranked match or expand a result. Check **Chronicle → Referee** for outcomes. Clear the box in a new school for the v2 comparison.
+3. The v3 server uses port 8760, with test mode on 8761 and separate save and test directories. V2 stays on 8758 and v1 on 8756. No personal schools were copied or converted. The bundled Classic trial retains its rules.
+4. The v3 meter is independent of v2. Its initial $10 limit covers all v3 cloud requests, including reviews. V3 reads its own Windows key first and can use the existing v2 key read-only. Changing credentials with the v3 helper affects v3 only. Removing a v3 key restores fallback if a v2 key exists. Ask before any further paid tests.
 
-## Result and limits
+## What the prototype does
 
-Two disposable 14-day Hybrid schools ran on GPT-6.2 Sol with the Original Twelve, seed 70 and reflections off. Including eight matched follow-ups, 1,063 requests cost an estimated $2.904560, with nothing still reserved. Memory on cost $0.21 more for the cycle. All twelve fighters used “clean bout” with memory on, versus six with it off. Removing older entries changed none of four matched actions. One pair of schools cannot establish tactical improvement or a social norm. Only memory-on fighters received the extra selection notice.
+Fighters can improvise once each per ranked bout or accepted challenge. Both moves stay sealed. A separate request to the same model classifies each eligible attempt. Python validates it and decides costs, rolls, gear, scores and witnesses. Qualifiers and arena fights retain ordinary moves. Unsupported attempts fall back to the fighter's chosen action. A provider error pauses the school with completed choices saved. See [design limits](DECISIONS.md#practice-referee--v3).
 
-The earlier eight-request smoke check and this comparison used separate approvals. Both are complete. **Ask again before any paid test.** The normal shared spending limit was unchanged. No further live run is scheduled.
+## Verification and uncertainty
 
-## Verification
+All 56 school tests and three experiment tests passed offline. JavaScript syntax passed. The mobile and desktop check used the v3 test server, inspected a staged ruling and verified the Chronicle filter, estimates, disabled payment, opt-out, Blank Slate and resume. The test server was closed. With the referee off, a seed 70 comparison against the v2 checkout matched all prompts and final states in three 14-day Rules runs.
 
-- 48 application tests and three experiment tests passed offline. JavaScript syntax passed. The experiment tests cover concurrent limits, stopping after a failure and detecting a tampered recall record. The [journal](docs/research-journal.md) retains prior Classic compatibility, privacy, parallel recovery and Gemma checks.
-- On disposable port 8759, the browser ran two Rules only days with a Hybrid Blank Slate cast. The same 30 archive entries returned after resume, with five bout entries matching the result list. Checked the mobile filter, memory estimate and disabled payment confirmation. Parallel options appeared only for a Hybrid cloud Run. The prior test marker was restored and that server closed.
-- Verified both final states and the older entries at every turn by offline replay. The model's interpretation of the entries remains unknown.
+Local Gemma and paid Sol both completed isolated checks. Sol used four requests for an estimated $0.006044 with zero held. Its two fighter choices were ordinary. The separate two Sol rulings came from supplied attempts. The authorization was used for that check. See the [test record](docs/research-journal.md). No full live v3 cycle yet. Frequency, balance and tactical learning remain open.
 
 ## Next decision
 
-Review the findings and decide whether to approve a separate v3 prototype for improvised actions. Preserve this comparison unchanged. Keep Python in charge of outcomes and leave fighters' intentions open. A separate referee model is a design option.
+Consider a [short observation with Gemma](ROADMAP.md). Keep the v2 memory study available as historical evidence. Its original private traces are only in v2. Never include private data or usage ledgers in a commit.
 
 ## Repository context
 
-As checked on 31 December, the local tracking reference for `origin/development-v2` was `56d2f93`. [#5](https://github.com/dmkestin/ludus-pompeii/pull/5) closed unmerged. The open proposals form a separate chain from `main` through [#4 · uv](https://github.com/dmkestin/ludus-pompeii/pull/4), [#2 · Unix launcher](https://github.com/dmkestin/ludus-pompeii/pull/2) and [#3 · configurable Ollama](https://github.com/dmkestin/ludus-pompeii/pull/3). None targets v2. Recheck dependencies, port isolation, saved model handling and endpoint privacy before considering integration. Get owner approval before pushing, merging or publishing.
+The previous v2 handoff listed [#4](https://github.com/dmkestin/ludus-pompeii/pull/4), [#2](https://github.com/dmkestin/ludus-pompeii/pull/2) and [#3](https://github.com/dmkestin/ludus-pompeii/pull/3) as a separate chain of proposals for setup, launchers and Ollama configuration. Recheck branches, dependencies, ports, provider endpoints and save isolation before any integration.

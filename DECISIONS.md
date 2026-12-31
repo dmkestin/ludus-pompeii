@@ -1,5 +1,16 @@
 # Ludus · Design decisions
 
+## Practice referee · v3
+
+The owner approved starting v3 in a separate folder. The prototype offers one optional physical attempt per fighter per ranked bout or accepted challenge, at 10 or more energy. This limit, the initial probabilities and the two available effects are experimental design choices. Hybrid language model schools start with the option checked in the form. Existing saves, Classic, Rules, qualifiers and the arena keep their previous choices.
+
+- The fighter selects an ordinary fallback and optionally describes one maneuver in at most 120 characters. A blank attempt uses the ordinary action. Both moves are saved before interpretation. A direct duplicate, malformed description or obvious forbidden demand can be declined locally. An attempt consumes the opportunity even when declined.
+- Each remaining attempt goes separately to the school's model. Only the attempt, the two kits, opposing signature, distance and ordinary menu are passed. The referee has no access to the rest of the school or the opposing move. The attempt is model-written and untrusted. The classification can be wrong. It cannot award points or dictate another fighter's wishes.
+- The permitted answers are **Existing**, **Unclear**, **Reject**, or a permitted effect paired with one expected move. The first three use the fighter's fallback. A counter may anticipate Strike, a signature attack, Feint, Close, Withdraw or Guard. An evasion can anticipate only the three attacks. Python checks the answer against the exact list. A malformed model reply or provider failure pauses for manual retry. Completed decisions and earlier successful reviews remain saved.
+- An accepted attempt replaces the fallback. Python spends 10 energy and checks the opposing move. On a match it rolls 70% for a 12-point counter before gear, or 85% to evade the incoming attack. An incorrect prediction spends the move. Two accepted attempts cannot trigger each other. Yield ends the contest without further attacks or energy costs. No special treatment of a declared relationship or an asserted outcome.
+- Each review is a separate clock step. Reviews run in fixture order even if the two fighter requests finish in reverse order. Extra reviews do not advance the fighter turn number or shift the random seed. The Games page shows descriptions only after resolution. Witnesses see a short outcome. The raw attempt stays out of later fighter prompts and the chronicle. Treat full saves and attempts as private.
+- Cloud reviews use the ordinary reservation checks. Step makes at most one request. The estimate allows up to six reviews per practice day. The school counts completed model reviews separately. Provider usage, including an invalid billed reply, belongs in the v3 ledger. V3 never writes to v2's ledger, saves or Windows credential. Each version's meter covers that version alone.
+
 ## Competition and individual motivations · Hybrid
 
 The owner chose recurring ranked sparring and qualifiers, with fighters free to decide their motivations. Meals are automatic. The model learns the rules and receives no assigned ambition. Each morning it can keep, change or clear one short private intention alongside its regular action. Only its author gets that intention on future turns. The observer can see it in the profile. It can be inaccurate. Separate nighttime reflections remain isolated.
@@ -56,4 +67,4 @@ The key belongs in Windows Credential Manager, outside the browser, school and r
 
 ## Preserve the baseline
 
-Keep the [original release](https://github.com/dmkestin/ludus-pompeii/releases/tag/v1.0) available for comparison. Work in the v2 folder with separate saves. Local Python, Ollama and Gemma 3 12B keep routine use on the owner's computer. Changes to the model, prompt, information shown or location of processing deserve explicit review because they affect comparability or privacy.
+Keep the [original release](https://github.com/dmkestin/ludus-pompeii/releases/tag/v1.0) available for comparison. Keep the completed v2.0 checkpoint in its original folder and use separate v3 saves. Local Python, Ollama and Gemma 3 12B keep routine use on the owner's computer. Changes to the model, prompt, information shown or location of processing deserve explicit review because they affect comparability or privacy.

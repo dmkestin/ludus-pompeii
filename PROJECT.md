@@ -6,7 +6,7 @@ The owner watches the school and chooses what to investigate. A useful result co
 
 ## Pick up the project
 
-Open the existing **ludus-pompeii-v2** folder in Codex. Start with [current status](STATUS.md). You can open a new chat with the following request.
+Open the existing **ludus-pompeii-v3** folder in Codex. Start with [current status](STATUS.md). You can open a new chat with the following request.
 
 > Read the Ludus handoff and check the current files. Explain where we left off and recommend one next step. Wait for my approval before changing anything.
 
@@ -22,6 +22,8 @@ Open the existing **ludus-pompeii-v2** folder in Codex. Start with [current stat
 | How to compare schools and record evidence | [Research journal](docs/research-journal.md) |
 
 ## How the school works
+
+In v3 a fighter can describe a maneuver during practice and select a fallback. The [practice referee](pompeii/referee.py) receives one attempt at a time. The [design decisions](DECISIONS.md#practice-referee--v3) explain allowed effects, privacy, spending and recovery. [Referee tests](pompeii/test_referee.py) include a complete simulated cycle, out-of-order moves and resuming a partially reviewed round.
 
 The school opens on 1 April AD 70. New Hybrid schools have two regular choices per fighter per day, responses and simultaneous combat rounds. Classic schools keep one regular choice, the ration lottery and the original arena schedule. One model plays all twelve men with separate perspectives. Gemma runs locally through Ollama by default. New schools can opt into a paid OpenAI model on Windows. Hybrid cloud runs can request both sides of a round concurrently, or up to four independent reflections. Python prepares each perspective, checks each action, resolves the outcome and saves the school. The browser lets the observer inspect events, including whispers.
 
@@ -39,4 +41,4 @@ A biography is a private account of life before arrival. An observation is somet
 - [Simulation tests](pompeii/test_school.py) and [history tests](pompeii/test_histories.py) check the rules without running Gemma.
 - [Experiment runner](experiments/memory_cycle.py), [offline replay](experiments/report.py) and [study tests](experiments/test_experiment.py) are separate from the launcher. [Aggregate results](experiments/results/2026-12-31-memory.json) travel with the source. Private evidence stays under `experiments/private/`.
 
-The two local folders share Git history. Each keeps separate schools. Git ignores `pompeii/saves/`, so a GitHub release cannot recover a personal run. For a private backup, pause the school, let the current turn finish, and copy the entire saves folder outside the repository. Include the daily records and the current-school marker.
+The three local folders share Git history. Each keeps separate schools. Git ignores `pompeii/saves/`, so a GitHub release cannot recover a personal run. For a private backup, pause the school, let the current turn finish, and copy the entire saves folder outside the repository. Include the daily records and the current-school marker.

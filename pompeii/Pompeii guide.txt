@@ -1,9 +1,19 @@
-LUDUS v2.0    |    POMPEII, AD 70
+LUDUS v3.0    |    POMPEII, AD 70
+
+PRACTICE REFEREE
+
+Choose Schools > New school > Hybrid and a language model. Leave Practice
+referee checked for v3. Uncheck it for the earlier combat rules. Each
+fighter may improvise once per ranked or accepted challenge bout. See Games
+for the attempt, ruling and outcome, or filter the Chronicle by Referee.
+A review takes a separate Step after both moves. If a request fails, the
+school pauses and keeps completed decisions. A cloud review is a paid
+request. The v3 spending limit covers only this folder, separately from v2.
 
 FIRST VISIT
 
 Double-click Start Pompeii.cmd in the extracted project folder. A browser tab
-opens on this PC at http://127.0.0.1:8758. Leave the console window open.
+opens on this PC at http://127.0.0.1:8760. Leave the console window open.
 To try it without Ollama, choose Schools > New school > Rules only and
 click Create school. For a recorded Gemma run, see First live trial below.
 

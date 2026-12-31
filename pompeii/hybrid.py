@@ -3,6 +3,7 @@ import random
 
 import school as g
 import memories
+import referee
 from histories import BLANK, GENERATED, roster
 
 PERIODS = ("Assembly", "Training", "Morning bout", "Midday meal",
@@ -269,20 +270,29 @@ def brief(s):
                      "Study remembers one fighter's kit and recent public bouts until you study another. "
                      "Check gear softens one hit. Rest restores energy. Only whispers get private answers. "
                      "An accepted challenge starts an extra rated practice bout. ")
+    if referee.eligible(s, i):
+        role += ("You may improvise once this practice bout. Choose an ordinary action as fallback. "
+                 "For a normal move set attempt to an empty string. Otherwise describe in attempt "
+                 "one physical maneuver to counter or evade a specific expected move, max 120 characters. "
+                 "Use your own kit and name no outcome. Do not include speech or private information. "
+                 "An accepted attempt replaces the action and costs 10 energy. A correct read can "
+                 "score 12 on a counter or avoid a hit. A wrong read wastes the move.")
     return role, ctx, actions, peers
 
 
-def move(s, p, action, target, words, rng):
+def move(s, p, action, target, words, rng, attempt=""):
     d = s["duel"]
     if d:
+        move = [action, words] + ([attempt] if attempt else [])
         if d["sealed"] is None:
             # Save for resumption. No change to the world or either perspective yet.
-            d.update(sealed=[action, words], actor=target)
+            d.update(sealed=move, actor=target)
         else:
-            pair = [d["sealed"], [action, words]]
+            pair = [d["sealed"], move]
             if p["id"] == d["ids"][0]:
                 pair.reverse()
-            resolve(s, pair, rng)
+            if not referee.seal(s, pair, g.KITS):
+                resolve(s, pair, rng)
         return
     task = s["queue"][0]
     if action not in ("Challenge", "Study") and task.get("offer") != "Challenge":
@@ -336,15 +346,29 @@ def resolve(s, choices, rng):
     ids = d["ids"]
     fighters = [s["people"][i] for i in ids]
     acts = [row[0] for row in choices]
+    rows = referee.prepare(s, acts)
     d["log"].append(acts)
     d["moves"] += 1
     d.update(sealed=None, actor=ids[0])
     if acts.count("Close") != acts.count("Withdraw"):
         d["distance"] = "Close" if "Close" in acts else "Far"
     hits = [0, 0]
+    prepared = [p["prepared"] for p in fighters]
     if "Yield" not in acts:
         for k, p in enumerate(fighters):
-            hits[k] = attack(p, fighters[1-k], acts[k], acts[1-k], d["distance"], rng)
+            if acts[k] not in referee.OPTIONS:
+                hits[k] = attack(p, fighters[1-k], acts[k], acts[1-k], d["distance"], rng)
+    referee.resolve(rows, fighters, acts, hits, g.KITS, rng)
+    for k, row in rows.items():
+        if row["outcome"] == "evaded":
+            fighters[k]["prepared"] = prepared[k]
+        d.setdefault("rulings", []).append(row)
+        label = row["ruling"]
+        if label in referee.DECLINES:
+            label += " · " + row["fallback"]
+        g.event(s, "Referee", f"{fighters[k]['name']} · {label} · {row['outcome']}.",
+                [ids[k]], memory_kind="Round")
+    if "Yield" not in acts:
         for k, p in enumerate(fighters):
             g.recover(p, {"Guard": 12, "Strike": -6, "Close": -4, "Withdraw": -4}.get(acts[k], -10))
             d["score"][k] += hits[k]
@@ -413,6 +437,8 @@ def finish(s, win, reason, rng):
             verdict += f". Fourth victory · {winner['name']} earns release"
     s["results"].append(dict(day=s["day"], kind=kind, ids=ids, win=None if win is None else ids[win],
                              reason=reason, verdict=verdict, score=d["score"], log=d["log"]))
+    if d.get("rulings"):
+        s["results"][-1]["rulings"] = d["rulings"]
     g.event(s, "Games", f"{kind} · {a['name']} {d['score'][0]}–{d['score'][1]} {b['name']}. "
             f"{verdict} ({reason}). Ratings {a['rating']} and {b['rating']}.", ids, memory_kind="Bout")
     if kind == "Qualifier":

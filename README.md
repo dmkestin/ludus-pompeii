@@ -1,12 +1,20 @@
-# Ludus v2.0 · Pompeii, AD 70
+# Ludus v3.0 prototype · Pompeii, AD 70
 
 Twelve gladiators live together, train together and compete for arena appearances. You watch. Each fighter can decide what matters to him. Nobody starts with a friend or a rival.
 
 **Returning to the project?** Open the [current handoff](STATUS.md) and [project index](PROJECT.md). Coding agents start with [AGENTS.md](AGENTS.md). The [field guide](pompeii/Pompeii%20guide.txt) explains the controls and the [research journal](docs/research-journal.md) records observations.
 
-This is the local v2.0 checkpoint. Keep it in its own folder on port 8758. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) uses a separate folder and port 8756. Both can use the same Ollama installation.
+V3 uses its own folder on port 8760. V2.0 is preserved on port 8758. The [original version](https://github.com/dmkestin/ludus-pompeii/tree/b15f0c0e8670c9920461c76de4e46443be464543) uses a separate folder and port 8756. Both can use the same Ollama installation.
 
 **What did the fighters remember?** Read the [14-day Sol comparison](experiments/2026-12-31-memory.md) or [replay it offline](experiments/README.md).
+
+## Try the practice referee
+
+Double-click **Start Pompeii.cmd** in the v3 folder. Choose **Schools → New school → Hybrid** and Gemma or a cloud model. Leave **Practice referee** checked and press **Run**. No paid calls happen without confirmation. The first ranked bout starts at 10:00 on Day 1. The fighters decide whether to improvise.
+
+Watch **Games** or expand a completed bout. Each attempt shows the description, fallback, ruling and result. **Chronicle → Referee** filters public rulings. Each fighter can try one maneuver per ranked bout or accepted challenge. After both moves are sealed an independent request to the same model can classify each attempt. Python resolves a counter or evasion, or uses the ordinary fallback. Step handles one decision, review or clock transition. The referee stays out of qualifiers and arena bouts. See [how rulings work](DECISIONS.md#practice-referee--v3).
+
+For a comparison, uncheck **Practice referee** in a fresh school. Rules only and Classic use ordinary moves.
 
 ## Watch a competitive cycle
 
@@ -56,8 +64,8 @@ Was Victor choosing the same person because of their history, or was Strabo simp
 
 ## Try it with just Python
 
-1. Install [Python 3.11 or newer](https://www.python.org/downloads/) and open the v2 project folder. No extra Python packages are required.
-2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `python3 -B pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8758](http://127.0.0.1:8758).
+1. Install [Python 3.11 or newer](https://www.python.org/downloads/) and open the v3 project folder. No extra Python packages are required.
+2. On Windows, double-click **Start Pompeii.cmd**. On macOS or Linux, run `python3 -B pompeii/serve.py` from the extracted folder. Leave the terminal open. The page opens at [127.0.0.1:8760](http://127.0.0.1:8760).
 3. Choose **Schools → First live trial**. It opens paused at dawn on day four. Look in **Chronicle** for the conversations, **Games** for the bout and **Records** for the results.
 4. To run a new simulation without a model, choose **Schools → New school → Rules only → Create school**, then **Run**. Fighters pick random legal actions without dialogue. Use **Step** to watch one choice or clock change at a time.
 
@@ -75,6 +83,8 @@ The simulation runs on your computer. Each completed turn saves to `pompeii/save
 
 ## Optional OpenAI setup on Windows
 
+V3 uses its own Windows credential if saved. Otherwise it can read the existing v2 key. If you already have that key, skip to step 4. The v3 setup tool only changes the v3 credential. Removing it restores the fallback to v2. The two versions have separate spending limits.
+
 Local Gemma remains the default. Existing saves keep their decision maker. Cloud schools send each acting fighter's perspective to OpenAI, including any biography and recent witnessed whispers. If enabled, nightly reflections also use the selected model. The school, rules and saves stay on this PC. Ludus requests `store: false`. API abuse monitoring may still retain data. See [OpenAI data controls](https://developers.openai.com/api/docs/guides/your-data).
 
 1. Sign in to [API billing](https://platform.openai.com/settings/organization/billing/overview) and check the organization and credits. API usage is billed separately from ChatGPT. See the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart).
@@ -85,7 +95,7 @@ Local Gemma remains the default. Existing saves keep their decision maker. Cloud
 
 If a step fails, read the banner before replacing a key. Ludus summarizes recognized errors and may show a request ID for support. For a missing `api.responses.write` permission, check **Model capabilities → Responses → Write** and your project role. If the reason is unclear, keep the school paused. Never share your key. After a software update, use **Save & close** and restart the launcher to load the new messages.
 
-The shared limit starts at $10 across all cloud schools in this saves folder. You can change the total in the confirmation window. This local estimate cannot cap the provider's bill. Check [usage](https://platform.openai.com/usage) and [pricing](https://developers.openai.com/api/docs/pricing). The Hybrid preview assumes 46 decisions daily and 2,000 input tokens each. Classic assumes 16 and 1,500 respectively. Both estimate 100–500 output tokens and add 12 daily requests for optional reflections. Actual requests and reasoning vary. Hybrid sends the acting fighter’s own priority and may include public bout records.
+The shared limit starts at $10 across all cloud schools in this saves folder. You can change the total in the confirmation window. This local estimate cannot cap the provider's bill. Check [usage](https://platform.openai.com/usage) and [pricing](https://developers.openai.com/api/docs/pricing). The high estimate allows up to six extra model reviews per day when enabled. The Hybrid preview assumes 46 decisions daily and 2,000 input tokens each. Classic assumes 16 and 1,500 respectively. Both estimate 100–500 output tokens and add 12 daily requests for optional reflections. Actual requests and reasoning vary. Hybrid sends the acting fighter’s own priority and may include public bout records.
 
 Before each request Ludus reserves an allowance for input and the maximum output. Reported input and output tokens replace that reservation at standard prices, ignoring cache discounts. An unknown charge stays reserved even after restart. Check billing before increasing the limit. Back up `pompeii/saves/cloud-usage.json` with the schools. A separate folder or restoring an old backup can change the local total.
 
@@ -93,7 +103,7 @@ Before each request Ludus reserves an allowance for input and the maximum output
 
 1. **Python prepares a turn.** It selects the next fighter, gathers his private biography if present, stats, recent observations and contact history, and lists the people and actions available to him. A whispered exchange stays out of other fighters’ memories.
 2. **The selected model chooses.** Python sends that fighter’s perspective to local Ollama or, for a confirmed cloud school, OpenAI. The model returns an action, a target and a line of dialogue. All twelve fighters take turns using the same model.
-3. **Python referees.** It checks the choice, applies costs and consequences, and records who saw what. In Hybrid, it holds the first move until the other fighter chooses. Each round uses two independent decisions. Each fighter can set a priority with his morning action. Ludus supplies that intention back to him on future turns. This requires no fine-tuning or additional request.
+3. **Python referees.** It checks the choice, applies costs and consequences, and records who saw what. In Hybrid, it holds the first move until the other fighter chooses. Each round uses two independent fighter decisions plus any separate practice reviews. Each fighter can set a priority with his morning action. Ludus supplies that intention back to him on future turns. This requires no fine-tuning or additional request.
 
 To compare runs, use the same seed in both modes. The seed controls Python’s random draws. The model can make different decisions each time, so a seed alone won’t reproduce a conversation.
 

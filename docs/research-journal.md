@@ -1,5 +1,15 @@
 # Ludus research journal
 
+## V3 practice referee · 31 December 2026
+
+**Question.** Can a fighter invent a physical maneuver without deciding the other fighter's reaction or the result?
+
+**Live checks.** Used disposable seed 70 Hybrid practice fixtures after offline opening turns. Local Gemma volunteered an attempt. The other side was supplied a sidestep against a strike. The two separate Gemma reviews both returned Evade Strike. Neither fighter actually struck. The registered moves were both evasions. The temporary Ollama server was closed.
+
+Two parallel GPT-6.2 Sol choices returned ordinary Close and Strike. In a separate staged fixture, a sidestep against a straight strike was classified as Evade Strike and a jab against a closing opponent as Counter Close. Python resolved both. The total for four paid calls was 2,647 input and 75 output tokens, estimated $0.006044 in the v3 ledger. No reservation remained. The ceiling was $0.15 and four requests. No real school data was sent. These are integration checks. They cannot establish how often fighters improvise or whether the new tactics are balanced.
+
+**Offline controls.** Under seed 70 the v3 ordinary path reproduced the v2 prompt sequence and final state for 14-day Rules only runs with Classic Blank Slate (248 decisions) and Hybrid Original Twelve with and without persistent memory (525 decisions each). A separate scripted 14-day check forced 36 reviews across 18 ranked bouts, with none in the four qualifiers or two arena contests. Other tests exercised hidden choices, reversed arrival, a failure, restart after one completed ruling, invalid descriptions, gear, energy and the once-per-bout limit. All private and synthetic test schools stay out of Git.
+
 ## Two complete Hybrid schools · 31 December 2026
 
 [Read the v2.0 comparison](../experiments/2026-12-31-memory.md) and [replay procedure](../experiments/README.md). Both seed 70 Sol schools completed 24 bouts. In the memory school, Titus reused a phrase he could see only in older entries. All twelve fighters used it eventually. Public speech increased and drilling decreased in that school. Four matched tests preserved the action when older memories were removed. Only the school without memory produced a rematch. No firm tactical or causal conclusion follows from one pair.

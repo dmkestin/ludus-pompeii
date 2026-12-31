@@ -202,6 +202,8 @@ input[type=checkbox]{accent-color:var(--wine)}
 .bouts summary small{display:inline-block;min-width:133px}
 .roundRow{display:grid;grid-template-columns:minmax(50px,1fr) 1.3fr 1.8fr;padding:9px 0;align-items:center;gap:8px;font-size:14px}
 .roundRow span{overflow-wrap:anywhere}
+.ruling{border-left:3px solid #b78b4e;background:rgba(187,146,78,.09);margin:10px 0;padding:10px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.ruling div{font-family:Georgia,serif;font-size:16px;margin:4px 0}
 @media(max-width:620px){.roundRow{font-size:13px}.ladder td,.ladder th{padding:8px}.ladder .portrait{display:none}.ladder td small{display:block}.bouts summary small{display:block}}
 .map:has(#ticker:not([hidden])) .mapbar{bottom:auto;top:10px;left:10px}
 @media(max-width:1100px){#ticker{padding:6px 10px;gap:7px}#ticker strong,#ticker em{font-size:13px}#ticker .portrait{--size:35px}}

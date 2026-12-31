@@ -2,6 +2,12 @@
 
 Record changes that affect what the owner can observe, how a school runs or whether older saves still work. Keep unpublished work separate from released versions.
 
+## v3.0 · Local prototype · 31 December 2026
+
+- Forked v2.0 at `9a88cbe` into a separate worktree and ports 8760 and 8761. V3 has its own spending record. The v3 setup helper never changes the earlier Windows credential.
+- Added an optional practice referee for new Hybrid model schools. Fighters can improvise once per practice bout. Python resolves the bounded effect or applies the fallback. Moves and partial reviews survive a restart.
+- Games shows attempts and outcomes. Chronicle can filter referee events. See the [research journal](docs/research-journal.md) for the live and offline evidence.
+
 ## v2.0 · Local checkpoint · 31 December 2026
 
 The version includes the features below. The original v1 release and the bundled Classic trial remain available. No save conversion is needed. Check [STATUS.md](STATUS.md) for the current publication state.

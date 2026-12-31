@@ -23,19 +23,19 @@ const meter=(n,kind='')=>'<span class="meter '+(kind|| (n<30?'low':''))+'"><i st
 const player=(i,label)=>'<button class="link" data-person="'+i+'">'+esc(label||names(i))+'</button>';
 const hybrid=()=>s.rules==='Hybrid';
 const populationLabel=school=>(school.rules||'Classic')+' · '+(school.population||'Blank Slate')+
- (school.roster_seed!=null?' · Roster '+school.roster_seed:'')+(school.persistent?' · Memory on':'')+(school.reflections?' · Reflections on':'');
+ (school.roster_seed!=null?' · Roster '+school.roster_seed:'')+(school.referee?' · Practice referee':'')+(school.persistent?' · Memory on':'')+(school.reflections?' · Reflections on':'');
 const modelInfo=mode=>Object.hasOwn(data.cloud.models,mode)?data.cloud.models[mode]:null;
 const labelMode=()=>modelInfo(s.mode)?.label||(s.mode==='Rules'?'Rules only':'Gemma 3 12B');
 const usd=(micro,places=2)=>'$'+(micro/1000000).toFixed(places);
-function estimate(mode,count,reflections,competition=hybrid(),persistent=s.persistent){
+function estimate(mode,count,reflections,competition=hybrid(),persistent=s.persistent,referee=s.referee){
  const rates=modelInfo(mode),requests=count*((competition?46:16)+(reflections?12:0));
  const extra=competition&&persistent?count*46*300*rates.input:0;
- const amount=out=>usd(extra+requests*((competition?2000:1500)*rates.input+out*rates.output));
+ const amount=out=>usd(extra+(requests+(referee&&out===500?count*6:0))*((competition?2000:1500)*rates.input+out*rates.output));
  return amount(100)+'–'+amount(500)
 }
 function spending(){
  const c=data.cloud;
- return 'All cloud schools · '+usd(c.spent,4)+' estimated'+(c.held?' + '+usd(c.held,4)+' reserved':'')+' / '+usd(c.limit*10000)
+ return 'V3 cloud schools · '+usd(c.spent,4)+' estimated'+(c.held?' + '+usd(c.held,4)+' reserved':'')+' / '+usd(c.limit*10000)
 }
 const empty=t=>'<div class="no">'+esc(t)+'</div>';
 function error(msg=''){$('error').hidden=!msg;$('error').textContent=msg}
@@ -115,6 +115,7 @@ function render(changed){
  $('speed').value=data.speed;
  $('lamp').className=busy||running?'live':'';
  $('status').textContent=busy&&!running?'Finishing turn':busy&&data.actor!==null?names(data.actor)+' is deciding…':running?'Running · to day '+data.end:s.closed?'Complete':'Paused';
+ if(s.duel?.reviewing)$('status').textContent=busy||running?'Referee deciding…':'Paused · ruling pending';
  if(pendingFighters.length){
   $('status').textContent=running?pendingFighters.map(names).join(' & ')+' deciding…':'Finishing requests…';
  }
@@ -211,7 +212,7 @@ async function secondary(){
  const el=$('secondary');
  if(page==='chronicle'){
  if(pageKey!==page){
- el.innerHTML='<div class="subhead"><h1>Chronicle</h1><a href="/export">Export all as text ↓</a></div><div class="filters"><select aria-label="Event type" id="type">'+['All','Private','Exchange','Training','School','Care','Voices',...(hybrid()?['Sparring']:[]),'Arena','Games'].map(k=>'<option value="'+k+'">'+(k==='All'?'All events':k)+'</option>').join('')+'</select><select aria-label="Fighter" id="person"><option value="">All gladiators</option>'+s.people.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</select><input id="term" type="search" placeholder="Search speech or events" aria-label="Search chronicle"></div><small id="found"></small><section class="panel" id="journalEntries"></section><button id="older" class="btn" hidden>Earlier events</button>';
+ el.innerHTML='<div class="subhead"><h1>Chronicle</h1><a href="/export">Export all as text ↓</a></div><div class="filters"><select aria-label="Event type" id="type">'+['All','Private','Exchange','Training','School','Care','Voices',...(hybrid()?['Sparring']:[]),...(s.referee?['Referee']:[]),'Arena','Games'].map(k=>'<option value="'+k+'">'+(k==='All'?'All events':k)+'</option>').join('')+'</select><select aria-label="Fighter" id="person"><option value="">All gladiators</option>'+s.people.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('')+'</select><input id="term" type="search" placeholder="Search speech or events" aria-label="Search chronicle"></div><small id="found"></small><section class="panel" id="journalEntries"></section><button id="older" class="btn" hidden>Earlier events</button>';
  for(const [id,k] of [['type','kind'],['person','person'],['term','term']]){
  $(id).value=filter[k];$(id).oninput=e=>{filter[k]=e.target.value;limit=70;chronicle()}
  }
@@ -304,6 +305,9 @@ function newSchool(){
   <fieldset id="memoryOption"><label><input id="persistent" type="checkbox" checked>
    <span><b>Persistent memory</b><small>Remember witnessed events and past priorities across days. Cloud decisions can include earlier whispers and intentions. No extra requests.</small></span>
   </label></fieldset>
+  <fieldset id="refOption"><label><input id="referee" type="checkbox" checked>
+   <span><b>Practice referee · v3</b><small>Once per practice bout, each fighter may invent a maneuver. The same model reviews it separately. Python resolves the round. Each review adds one request.</small></span>
+  </label></fieldset>
   <fieldset id="nightOption"><label><input id="reflections" type="checkbox">
    <span><b>Observer reflections</b><small>One extra request to the selected model per active fighter each night. Read them in Records. Fighters never see the replies.</small></span>
   </label></fieldset>
@@ -324,12 +328,15 @@ function newSchool(){
   const generated=form.elements.population.value==='Generated Twelve';
   $('rosterRow').hidden=!generated;
   $('rosterSeed').disabled=!generated;
+  $('refOption').hidden=!competition||$('mode').value==='Rules';
+  $('referee').disabled=$('refOption').hidden;
   $('nightOption').hidden=$('mode').value==='Rules';
   if($('nightOption').hidden)$('reflections').checked=false;
   const mode=$('mode').value;
   $('cloudNote').hidden=!modelInfo(mode);
   if(modelInfo(mode)){
-   $('cloudNote').innerHTML='<b>Estimated for '+days+' days · '+estimate(mode,days,$('reflections').checked,competition,$('persistent').checked)+'</b>'+
+   $('cloudNote').innerHTML='<b>Estimated for '+days+' days · '+estimate(mode,days,$('reflections').checked,competition,$('persistent').checked,!$('referee').disabled&&$('referee').checked)+'</b>'+
+    (!$('referee').disabled&&$('referee').checked?'<small>Includes an allowance for up to six paid reviews per day.</small>':'')+
     '<p>OpenAI receives each acting fighter’s perspective, including any biography, personal priority and recent whispers. API charges are separate from ChatGPT.</p>'+
     '<small>Creating a school is free. Run or Step asks for confirmation. First time? Double-click Set up OpenAI.cmd in the Ludus folder.</small>';
   }
@@ -346,6 +353,7 @@ function newSchool(){
   if(!$('rosterSeed').disabled)settings.roster_seed=+$('rosterSeed').value;
   if($('reflections').checked)settings.reflections=true;
   if(!$('persistent').disabled&&$('persistent').checked)settings.persistent=true;
+  if(!$('referee').disabled&&$('referee').checked)settings.referee=true;
   await act('new',settings);
   showPage('school')
  };
@@ -364,7 +372,8 @@ function start(op){
  dialog('Confirm paid cloud use',`<form id="approval" class="pad">
   <div class="kicker">OpenAI · ${labelMode()}</div>
   <h3>${range}</h3>
-  <p>Each request sends one fighter’s perspective to OpenAI. This may include a biography, personal priority, witnessed events and private whispers. ${s.persistent?'Recall may include earlier conversations and priorities.':''} ${s.reflections?'Nightly reflections also use OpenAI.':''}</p>
+  ${s.referee?'<p><b>Practice referee</b> · An extra paid request interprets each eligible attempt using only its description, equipment and range. '+(step?(s.duel?.reviewing?'This step reviews one sealed attempt.':'Review runs on a later step.'):'The high estimate allows six reviews per day.')+'</p>':''}
+  <p>Each fighter request sends one fighter’s perspective to OpenAI. This may include a biography, personal priority, witnessed events and private whispers. ${s.persistent?'Recall may include earlier conversations and priorities.':''} ${s.reflections?'Nightly reflections also use OpenAI.':''}</p>
   <p class="muted">Standard rates per million tokens are $${rate.input} in and $${rate.output} out. ${step?'':'Estimate assumes '+(hybrid()?46:16)+' decisions per day'+(s.reflections?' plus 12 reflections':'')+', averaging '+(hybrid()?'2,000':'1,500')+' input and 100–500 output tokens per request.'} ${!step&&s.persistent?'Includes an allowance of 300 extra input tokens per decision for memory.':''} Actual usage varies.</p>
   ${!step&&hybrid()?`<div class="notice">
    <label><input type="checkbox" id="parallel" ${parallelRuns?'checked':''}> Run independent decisions in parallel</label>
@@ -373,7 +382,7 @@ function start(op){
   <div class="notice">
    <b>${spending()}</b>
    <label>Shared spending limit in USD<input id="limit" type="number" min="0.01" step="0.01" max="1000" required value="${(c.limit/100).toFixed(2)}"></label>
-   <small>This total limit persists across schools in this folder. Ludus pauses before a request might exceed it. Your OpenAI bill can differ.</small>
+   <small>V3 has its own spending limit. V2 spending is separate. V3 uses its own key if saved, otherwise the saved v2 key. Ludus pauses before a request might exceed it. Your OpenAI bill can differ.</small>
   </div>
   ${!step&&auto?'<p><b>This run continues if you close the tab.</b></p>':''}
   ${c.error||c.offline?'<p role="alert">'+esc(c.error||'Test mode blocks paid requests and access to saved keys.')+'</p>':''}
@@ -450,7 +459,7 @@ async function openMemory(i){
 
 function roundLabel(){
  const d=s.duel;
- return 'Round '+(d.moves+1)+' / '+d.rounds+' · '+d.distance+' range · '+d.score.join('–')
+ return (d.reviewing?'Under review · ':'')+'Round '+(d.moves+1)+' / '+d.rounds+' · '+d.distance+' range · '+d.score.join('–')
 }
 function comingUp(){
  return s.fixtures.filter(f=>f.day>s.day||(f.day===s.day&&f.phase>s.phase))
@@ -472,16 +481,20 @@ function ladder(){
   (p.form.split('').map(v=>'<span class="formMark '+v+'">'+v+'</span>').join('')||'—')+'</td><td>'+p.yard_wins+' / '+p.yard_bouts+'</td><td>'+p.wins+' / '+p.bouts+'</td><td>'+p.hp+'</td><td>'+p.energy+'</td></tr>'
  }).join('')+'</tbody></table></section>'
 }
+function rulingRows(bout){
+ return (bout.rulings||[]).map(r=>'<div class="ruling"><small>Round '+r.round+' · '+esc(names(r.fighter))+' · Fallback '+esc(r.fallback)+'</small><div>“'+esc(r.attempt)+'”</div><b>'+esc(r.ruling)+'</b> · '+esc(r.outcome)+'</div>').join('')
+}
 function competition(el){
  const fixtures=comingUp(),d=s.duel;
  const roundRows=(ids,log)=>log.map(([a,b],i)=>'<div class="roundRow"><small>R'+(i+1)+'</small><span>'+esc(names(ids[0]))+' · '+esc(a)+'</span><span>'+esc(names(ids[1]))+' · '+esc(b)+'</span></div>').join('');
  const open=new Set([...el.querySelectorAll('details[open]')].map(n=>n.id));
- const listing=s.results.map((r,k)=>'<details id="bout'+k+'" '+(open.has('bout'+k)?'open':'')+'><summary><small>Day '+r.day+' · '+r.kind+'</small> '+esc(names(r.ids[0]))+' '+r.score.join('–')+' '+esc(names(r.ids[1]))+' · '+esc(r.verdict)+' ('+esc(r.reason)+')</summary>'+roundRows(r.ids,r.log)+'</details>');
+ const listing=s.results.map((r,k)=>'<details id="bout'+k+'" '+(open.has('bout'+k)?'open':'')+'><summary><small>Day '+r.day+' · '+r.kind+'</small> '+esc(names(r.ids[0]))+' '+r.score.join('–')+' '+esc(names(r.ids[1]))+' · '+esc(r.verdict)+' ('+esc(r.reason)+')</summary>'+roundRows(r.ids,r.log)+rulingRows(r)+'</details>');
  el.innerHTML='<div class="subhead"><h1>Competition</h1><small>Cycle '+Math.ceil(s.day/14)+' · Day '+((s.day-1)%14+1)+' of 14</small></div>'+
  '<div class="columns"><section class="panel bill">'+cycleBill()+'</section><section class="panel pad">'+
- (d?'<h2>On the sand</h2>'+roundRows(d.ids,d.log)+'<p>Waiting for both choices. Moves are revealed together.</p>':
+ (d?'<h2>On the sand</h2>'+roundRows(d.ids,d.log)+rulingRows(d)+(d.reviewing?'<p>Both moves are sealed. Waiting for the referee.</p>':'<p>Waiting for both choices. Moves are revealed together.</p>'):
  '<h2>Road to the arena</h2><p>Days 1–9 · Ranked bouts<br>Day 10 · Eight selected by rating and compatible kits<br>Days 11–12 · Four qualifiers<br>Day 13 · Preparation<br>Day 14 · Two public bouts</p>')+
  '<button class="link" id="competitionGuide">How competition works →</button></section></div>'+
+ (s.referee?'<section class="panel pad"><h2>Practice referee</h2><p>'+s.referee_calls+' completed model reviews · Open a result below to inspect attempts and outcomes. Rejected or unclear attempts use the chosen fallback.</p></section>':'')+
  ladder()+'<section class="panel pad"><h2>Upcoming bouts</h2>'+
  (fixtures.map(f=>'<div class="roundRow"><small>Day '+f.day+' · '+data.phases[f.phase][0]+'</small><span>'+f.kind+'</span><span>'+player(f.ids[0])+' vs '+player(f.ids[1])+'</span></div>').join('')||'<p>Waiting for the next pairing.</p>')+
  '</section><section class="panel pad bouts"><h2>Results</h2><p class="muted">Open a result to compare both fighters’ moves.</p>'+
@@ -499,6 +512,7 @@ function hybridGuide(){
   <h3>Watching the school</h3><p>Run advances the clock. Step takes one decision or clock transition. In Games, open a result to compare moves. Set 14 days in Run settings for a cycle.</p>
   <h3>Individual choices</h3><p>Meals are provided. Each fighter normally has two daily choices plus replies and combat. At his first regular turn he can set, change or clear a private priority. Click his portrait to read it. The same model plays each person separately. Rules only chooses randomly and writes no intentions.</p>
   <p>Each fighter receives his own background if supplied, six recent witnessed events and contact counts. Study recalls up to four public bouts since arrival. Whispers stay with the participants and observer. A cloud school sends the acting fighter’s perspective to OpenAI. Optional night reflections are separate and never guide decisions.</p>
+  ${s.referee?'<h3>Practice referee</h3><p>In ranked bouts and accepted challenges, each fighter with 10 energy can try one maneuver per bout. The model classifies the attempt after both moves are sealed. A counter needs a matching opposing move and a 70% roll to score 12 before gear. An evasion needs a matching attack and an 85% roll to avoid it. Either costs 10 energy even on a miss. If the referee declines, the fighter uses his fallback. Qualifiers and public games keep ordinary moves.</p>':''}
   ${s.persistent?'<h3>Persistent memory</h3><p>Open a portrait for the last recall and the searchable archive. The school selects up to six older entries using the opponent, study target, current conversation and personal priority. Recalled claims can be wrong. Rules only shows a preview without sending it to a model.</p>':''}
   <h3>Qualification</h3><p>Each fighter gets three scheduled yard bouts across nine days. One extra challenge can be accepted each evening during that period. Every contest changes the rating according to opponent strength. Equal ratings use a lot drawn each cycle.</p>
   <p>On day 10 Lucius chooses the highest-ranked eight who can fill two legal arena pairings. The two qualifiers each day select opposite sides of one bout. A murmillo faces a thraex or hoplomachus. A secutor faces a retiarius. The higher seed advances on a qualifier tie.</p>

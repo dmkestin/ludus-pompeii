@@ -5,7 +5,8 @@ import getpass
 import os
 import sys
 
-TARGET = "Ludus Pompeii v2 - OpenAI"
+TARGET = "Ludus Pompeii v3 - OpenAI"
+LEGACY = "Ludus Pompeii v2 - OpenAI"
 GENERIC = 1
 LOCAL_MACHINE = 2
 NOT_FOUND = 1168
@@ -34,9 +35,13 @@ def manager():
 
 
 def read():
+    return read_target(TARGET) or read_target(LEGACY)
+
+
+def read_target(target):
     api = manager()
     ptr = ct.POINTER(Credential)()
-    if not api.CredReadW(TARGET, GENERIC, 0, ct.byref(ptr)):
+    if not api.CredReadW(target, GENERIC, 0, ct.byref(ptr)):
         if ct.get_last_error() == NOT_FOUND:
             return None
         raise ct.WinError(ct.get_last_error())
@@ -69,11 +74,12 @@ def setup():
     print("Get a project key at https://platform.openai.com/api-keys\n")
     if not sys.stdin.isatty():
         raise ValueError("Open Set up OpenAI.cmd directly to enter the key privately.")
-    if read():
+    print("V3 uses its own key first, then the v2 key if present. This tool changes only v3.")
+    if read_target(TARGET):
         choice = input("Key already saved. Type replace or remove, or press Enter to exit. ").strip().lower()
         if choice == "remove":
             remove()
-            print("Local copy removed. Revoke the key on the OpenAI website if needed.")
+            print("V3 copy removed. A saved v2 key can still be used. Revoke the key on the OpenAI website if needed.")
             return
         if choice != "replace":
             return

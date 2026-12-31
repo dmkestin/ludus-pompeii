@@ -1,19 +1,17 @@
-# Ludus · Next decision after v2.0
+# Ludus · V3 roadmap
 
-The [memory comparison](experiments/2026-12-31-memory.md) closes the first v2 cycle. Preserve v2.0 as the reference for later comparisons. No v3 implementation, publication or new paid run is authorized.
+**Current prototype** — [practice referee](DECISIONS.md#practice-referee--v3). The [v2.0 memory comparison](experiments/2026-12-31-memory.md) remains the previous baseline. No broader world actions or public arena improvisation have been approved.
 
-## Proposed v3 question
+## Proposed next observation
 
-What can fighters invent when the list of legal moves leaves out something they want to try? Watch whether an improvised action changes a later tactical or social choice. Keep the existing competition, separate perspectives and self-chosen motivations.
+Run a short local Gemma comparison through days 1–3 with the same seed, Original Twelve and persistent memory on, reflections off. Alternate the Practice referee setting across two fresh schools. Do not coach a fighter to invent a move. Track the following.
 
-**Suggested first experiment** — allow one optional free-form attempt during practice. For example, a fighter might try to draw a guard by briefly lowering his shield. Compare the same setup with ordinary v2 actions. Record how often an attempt duplicates an existing move, needs clarification or cannot be resolved safely.
+- How many legal opportunities did each fighter have? Record ordinary choices, novel attempts, duplicates, unclear descriptions and rejections. An unused opportunity is a result.
+- Compare the described maneuver with the model's classification and the move actually faced. Distinguish a mistaken interpretation, a missed prediction and an unsuccessful timing roll.
+- Record elapsed time and completed review requests separately from fighter decisions. Check if an earlier ruling appears in a later prompt and whether subsequent conduct changes.
+- Compare to ordinary moves before making a balance adjustment. One seed cannot establish a strategy. Get approval for paid runs or expanded scope first.
 
-1. The fighter states an attempt. It cannot declare success or decide how anyone else feels or responds.
-2. Python first checks the actor, timing and permitted scope. Ordinary moves retain their existing rules. If needed, a separate referee request could interpret a novel attempt using a small set of public facts and allowed effects. Withhold private motives, whispers, hidden moves and future outcomes.
-3. The referee proposes a bounded interpretation. Python validates it, handles consent and simultaneous choices, applies costs and seeded rolls, records witnesses and saves the result. An invalid or unsupported proposal cannot change the world. Decide on a clear fallback before implementation.
-4. Test with offline fixtures first. Include impossible demands, conflicting simultaneous attempts, privacy and restarting mid-round. Measure the extra requests separately. Any paid test needs new permission.
-
-If approved, create a separate v3 branch and folder from the complete v2 checkpoint. Give it its own launcher, port, save and test directories. Decide how to account for shared spending before enabling cloud use. Keep v1 and v2 runnable. Start with disposable schools.
+Avoid editing either baseline to make the results agree. Consider expanding the effect set only if the evidence identifies a recurring physical attempt that the current referee cannot represent.
 
 ## Other questions to retain
 
